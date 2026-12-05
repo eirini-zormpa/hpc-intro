@@ -1,6 +1,6 @@
 ---
 title: 'What is HPC?'
-teaching: 40
+teaching: 50
 exercises: 2
 ---
 
@@ -8,12 +8,15 @@ exercises: 2
 
 - How does a basic HPC cluster work?
 - What does an HPC cluster look like?
+- How do different kinds of parallelism shape the resources a job needs?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - List the components of a basic HPC system.
+- Distinguish high-throughput, shared-memory, distributed-memory, and accelerator-oriented workloads.
+- Explain how a job scheduler allocates shared compute resources.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -33,7 +36,7 @@ Now that we have a better idea of how HPC can be deployed to answer questions in
 The previous episode already established that HPC clusters are made up of computers, called nodes, which are connected through a network, typically a high-speed one.
 Let's now dig into the different components of an HPC cluster and see how they work together.
 
-HPC clusters will generally require the following basic components:
+HPC clusters generally require the following basic components:
 
 - interactive (or login) nodes, used to access the cluster
 - compute nodes, used to run jobs
@@ -52,10 +55,13 @@ explain PoE HATs/CPU/RAM and perhaps how the power distribution unit fits in
 The components listed until now are all hardware.
 A very important piece of software when working on an HPC cluster is the _job scheduler_.
 A job scheduler is essential because the resources of an HPC cluster are finite and the demand on those resources is usually very high.
-When submitting a job, users have to specify how many resources (RAM and CPUs or GPUs) they require and how long they expect their job to take.
-The scheduler uses this information to prioritise jobs and make as efficient use of the resources as possible.
+It keeps the queue, applies site policies such as fair-share limits and reservations, allocates nodes or parts of nodes, and records resource usage.
+When submitting a job, users specify resources such as CPUs, memory, GPUs, and the expected runtime.
+The scheduler uses those requests and its policies to decide when and where the job can run.
+Requesting more resources than needed can increase waiting time, while requesting too little memory or time can cause a job to fail or be stopped.
+The scheduler manages access to resources; it does not automatically make a program parallel.
 One of the most commonly used job schedulers is Slurm.
-There will be more information on Slurm in the following episode.
+The next episode focuses on the practical workflow for submitting and monitoring jobs.
 
 <!-- add more information on filesystems and memory -->
 
@@ -67,39 +73,42 @@ We've talked about the different hardware components of an HPC cluster that dete
 These can be configured in bespoke ways to suit the type of problem at hand.
 For example, some problems require a lot of storage space but little CPU, while others may require the opposite.
 
-### Embarassingly parallel
+### High-throughput computing and embarrassingly parallel tasks
 
-Some scientific problems require running the same programme multiple times, but with different parameters.
-Each run of the programme is completely independent from the rest, i.e. its run does not rely on the outcome of any other run.
-In this case, all runs can happen in parallel on separate CPUs and everything is combined at the very end.
-This would be an example of an "embarassingly parallel" task.
+Some scientific problems require running the same programme multiple times with different parameters.
+Each run is independent of the others and does not need their results, so the runs can be distributed across CPUs or nodes and combined at the end.
+This is often called an _embarrassingly parallel_ workload.
 
-This relates to the concept of *high-throughput computing*, which not only runs multiple jobs in parallel and independently, but does so on *ordinary computers*.
-This means that the nodes used in these systems are not specialised, but very similar to what you would use in your own laptop.
+It relates to *high-throughput computing*, which emphasises completing many independent jobs rather than making one tightly coupled calculation use as many nodes as possible.
+The nodes do not need specialised hardware; they can be similar to ordinary computers.
+For these workloads, access to many CPU cores and sufficient storage is usually more important than a very low-latency interconnect.
 
-For embarassingly parallel tasks, priority is on a large number of CPUs, with a high-speed low-latency interconnect being less important.
+### Shared-memory parallelism
 
-<!--
-### Shared memory parallelism
+Other jobs use multiple CPU cores within one node.
+Those cores share the node's RAM and may work on different parts of the same data structure, often using threads or OpenMP.
+This is _shared-memory parallelism_.
+The main resource considerations are the number of cores, available memory, and memory bandwidth on that node.
+The high-speed network between nodes is less important because the threads communicate through shared memory.
 
-A different kind of scientific question might rely on the analysis of very large datasets.
-Here, CPUs are able to work on tasks independently, but they all need access to the same dataset.
+### Distributed-memory and tightly coupled parallelism
 
-For this kind of tasks, all CPUs need to be part of the same node and have access to the same RAM.
--->
+A single calculation may also be split across processes on multiple nodes.
+Each process has its own memory, and the processes exchange data and synchronise through the network, often with MPI.
+This is _distributed-memory parallelism_; when the calculation depends on frequent communication between processes, it is often called _tightly coupled_.
+A high-bandwidth, low-latency interconnect becomes much more important than it is for independent parameter sweeps.
+Adding more nodes does not guarantee a proportional speed-up because communication and synchronisation can begin to dominate.
 
-### Tightly coupled parallelism
+### Accelerator-oriented workloads
 
-Sometimes, jobs can be parallelised to an extent but cannot be run completely independently of each other, but need to exchange information.
-Generally this is the case because the different chunks of the task that needs to be completed can only be in a certain order.
+GPUs and other accelerators are designed to perform many similar calculations efficiently, particularly operations involving matrices, images, or particles.
+They can substantially speed up suitable workloads, but the program has to be written or configured to use them.
+Accelerator memory and the cost of transferring data between CPU and accelerator memory can limit the benefit.
+A GPU request should therefore match the software and problem size; a job that uses only one CPU thread will not become faster merely because a GPU is allocated.
 
-In those cases, a high-speed low-latency interconnect is much more important compared to an embarassingly parallel task.
-
-<!--
-
-CPUs (flexible, resource-intensive) versus accelerators (do something repetitive very efficiently). e.g. for ML you need linear algebra where you need to do a lot of the same kind of calculation. These are simpler in some way because they are able to do fewer things but they are very efficient at doing the thing it was created to do.
-    flexibility vs speed
--->
+In practice, a workflow can combine these patterns.
+For example, a parameter sweep can run independent simulations on many nodes, while each simulation uses several CPU threads or a GPU.
+The appropriate architecture follows from how independent the calculations are, how much data they share, and which operations dominate the runtime.
 
 
 ::::::::::::::::::::::::::::::::::::: challenge 
@@ -181,8 +190,9 @@ This is not true of our network switch which is enterprise-level and very simila
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- HPC clusters typically consist of nodes, used for user login, computation and storage, and interconnects.
-- Different types of research questions may be best tackled by different types of HPC, e.g. depending on how interdependent the calculations are and how much data there is.
+- HPC clusters typically consist of login, compute and storage nodes connected by an interconnect.
+- Schedulers allocate shared resources according to user requests and site policies; they do not parallelise programs automatically.
+- Independent runs, shared-memory threads, distributed-memory processes, and accelerators have different resource and interconnect requirements.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
