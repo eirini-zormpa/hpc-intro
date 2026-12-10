@@ -19,7 +19,7 @@ computationally-focused fields or backgrounds, gaining this knowledge can be
 challenging. This is especially true if you're in a role where you are not,
 yourself, intending to actively use HPC infrastructure.
 
-However, we expect that this lesson will also be of interest to reseachers who
+However, we expect that this lesson will also be of interest to researchers who
 are interested in learning more about HPC with the potential to use it in their
 own work.
 
@@ -39,7 +39,7 @@ training and demonstration purposes.
 ### Research facilitation
 
 We've mentioned research facilitation above. Here we expand briefly on what we
-mean by research facilitiation, the different types of roles that may be
+mean by research facilitation, the different types of roles that may be
 involved, but also the wider group of roles that we consider may benefit from
 this material.
 
@@ -48,7 +48,7 @@ supporting research activities by connecting researchers with a range of
 institutional services, resources and infrastructure. Our focus here is on
 facilitation roles that connect researchers and other members of the research
 community to High-Performance Computing capabilities and other aspects of
-"Digital Research Infrasructure" (DRI).
+"Digital Research Infrastructure" (DRI).
 
 They help to offer advice on what infrastructure capabilities are available,
 what skills researchers will need to gain to use these platforms and connect
