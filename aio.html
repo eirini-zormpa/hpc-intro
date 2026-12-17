@@ -279,7 +279,19 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="4-responsible-hpc.html">4. How to use HPC resources responsibly</a>
+        <a href="4-hpc-exercise.html">4. Exercise: Running a simple HPC job</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush6">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading6">
+        <a href="5-responsible-hpc.html">5. How to use HPC resources responsibly</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -1605,7 +1617,7 @@ constituent tasks are:</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul>
 <li>Completely independent, as numbers can be added in any order and the
@@ -1718,7 +1730,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-3-hpc-workflow"><p>Content from <a href="3-hpc-workflow.html">What does an HPC workflow look like?</a></p>
 <hr>
-<p>Last updated on 2026-11-17 |
+<p>Last updated on 2026-12-17 |
 
         <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/3-hpc-workflow.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1734,6 +1746,7 @@ any links that you are not going to use.
 <ul>
 <li>What are the basic steps of an HPC workflow?</li>
 <li>How do workflows differ for different types of HPC?</li>
+<li>How can we access and run tasks on an HPC platform?</li>
 </ul>
 </div>
 </div>
@@ -1743,7 +1756,9 @@ any links that you are not going to use.
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>TBA</li>
+<li>Understand the workflow for running a task on an HPC platform.</li>
+<li>Successfully connect to a remote cluster.</li>
+<li>Understand what a job scheduler is and why it’s used.</li>
 </ul>
 </div>
 </div>
@@ -1754,104 +1769,201 @@ any links that you are not going to use.
 </h2>
 <hr class="half-width">
 <p>Now that we have a basic understanding of the why and what of HPC,
-let’s have a look at how someone could use an HPC system.</p>
-<p>The basic steps are displayed in this diagram:</p>
+let’s have a look at how someone might use an HPC system. This is the
+part where you’ll get an opportunity for some hands-on work with our
+mini HPC system.</p>
+<p>The basic steps of an HPC workflow are displayed in the diagram
+below. What do we mean when we refer to an HPC workflow? We are
+referring to the process of running some research code on an HPC
+platform. Unlike your laptop or desktop where you may download a piece
+of software, click install and then wait while the system installs the
+software so you can run it, HPC systems are quite different. They don’t,
+in general, offer any form of graphical interface and tasks have to be
+submitted to a “job scheduler” to be run, so the process of preparing
+and running a job is a little more invovled.</p>
 <figure><img src="files/workflow-diagram.png" alt="Basic steps in an HPC workflow." class="figure mx-auto d-block"><div class="figcaption">Basic steps in an HPC workflow.</div>
 </figure><div class="section level3">
-<h3 id="getting-access-to-an-hpc-cluster">Getting access to an HPC cluster<a class="anchor" aria-label="anchor" href="#getting-access-to-an-hpc-cluster"></a>
+<h3 id="finding-a-suitable-hpc-platform">Finding a suitable HPC platform<a class="anchor" aria-label="anchor" href="#finding-a-suitable-hpc-platform"></a>
 </h3>
 <p>Once a researcher has established that their project would benefit
 from using HPC, they need to find out what HPC resources are available
-to them through their institution. As research facilitators, you are
-likely one of the people who would help them with this! Researchers will
-generally have access to a local HPC facility, managed by their
-institution, a regional or national one. At the time of writing (late
-2026), the UK national supercomputing service is <a href="https://www.archer2.ac.uk/" target="_blank" class="external-link">ARCHER2</a>, hosted by
-EPCC. Examples of regional (Tier-2) HPC facilities in the UK are: <a href="https://www.baskerville.ac.uk/" target="_blank" class="external-link">Baskerville</a>
-and <a href="https://www.hpc.cam.ac.uk/high-performance-computing" target="_blank" class="external-link">CSD3</a>. Support with more explicitly AI projects is
-provided by <a href="https://docs.isambard.ac.uk/" target="_blank" class="external-link">IsembardAI</a>, hosted by the Bristol Centre for
-Supercomputing. A list of HPC facilities in the UK can be found on the
-<a href="https://www.hpc-uk.ac.uk/facilities/" target="_blank" class="external-link">HPC-UK
-website</a> and a list of what access different UK universities have to
-local and regional HPC facilities can be found on <a href="https://doi.org/10.5281/zenodo.21977720" target="_blank" class="external-link">Zenodo</a>. Note that this is a changing landscape,
-which will develop in accordance to the joint DSIT and UKRI policy paper
-on the <a href="https://www.gov.uk/government/publications/uk-compute-roadmap/uk-compute-roadmap" target="_blank" class="external-link">UK Compute Roadmap</a>. Once the researcher has
-identified a suitable HPC facility, they will need to follow that
-facility’s instructions on gaining access.</p>
+to them through their institution.</p>
+<p>If you are a research facilitator, or someone in a role providing
+advice or assistance to people who are potential HPC users, you are
+likely to be someone who would help with this!</p>
+<p>Researchers will generally have the option to access a local HPC
+facility, managed by their institution, or a regional or national
+resource dedicated to supporting research.</p>
+<p>At the time of writing (late 2026), the UK is in a transition for
+national High Performance Computing resources and service on the
+national supercomputing system, <a href="https://www.archer2.ac.uk/" target="_blank" class="external-link">ARCHER2</a>, hosted by EPCC, has <a href="https://www.archer2.ac.uk/news/2026/11/20/end-of-service.html" class="external-link">recently
+ended</a>.</p>
+<p>As an alternative, a number of recently funded National Compute
+Resources are now available. These include: <a href="https://www.baskerville.ac.uk/" target="_blank" class="external-link">Baskerville</a>,
+<a href="https://www.cirrus.ac.uk/" target="_blank" class="external-link">Cirrus</a> and <a href="https://docs.hpc.cam.ac.uk/hpc/user-guide/zenith-quickstart.html" target="_blank" class="external-link">Zenith</a>.</p>
+<p>For large-scale AI-focused computation, <a href="https://www.bristol.ac.uk/research/centres/bristol-supercomputing/#isambard-ai" target="_blank" class="external-link">Isambard-AI</a>, hosted by the Bristol Centre for
+Supercomputing is currently the UK’s most powerful supercomputer. At the
+time of its launch, in July 2025, it was the world’s 11th most powerful
+supercomputer!</p>
+<p>The <a href="https://www.hpc-uk.ac.uk/facilities/" target="_blank" class="external-link">HPC-UK website</a> provides a community-maintained list
+of large-scale UK HPC resources but note that this is not always
+up-to-date. A list of what access different UK universities have to
+local and regional HPC facilities can be found on <a href="https://doi.org/10.5281/zenodo.21977720" target="_blank" class="external-link">Zenodo</a>.</p>
+<p>HPC provision in the UK is part of a changing landscape, which will
+develop over the coming years guided by the joint DSIT and UKRI policy
+paper on the <a href="https://www.gov.uk/government/publications/uk-compute-roadmap/uk-compute-roadmap" target="_blank" class="external-link">UK Compute Roadmap</a>.</p>
+<p>Once a researcher has identified a suitable HPC facility, they will
+need to follow that facility’s instructions on gaining access.</p>
+<p>Also note that advanced HPC facilities are very expensive to deploy
+and run and many of the largest resources have quite strict usage
+requirements and guidelines that mean gaining access may require
+preparing and submitting an application to use the resource.</p>
 </div>
 <div class="section level3">
-<h3 id="logging-in">Logging in<a class="anchor" aria-label="anchor" href="#logging-in"></a>
+<h3 id="accessing-and-using-an-hpc-cluster">Accessing and using an HPC cluster<a class="anchor" aria-label="anchor" href="#accessing-and-using-an-hpc-cluster"></a>
 </h3>
-<p>HPC clusters are accessed <em>remotely</em>, meaning that generally
-you won’t see the cluster that you are connecting to. Instead, you use
-your own computer to access the cluster by establishing a <em>secure
-connection</em>. Interaction with HPC systems typically happens through
-a command-line interface (CLI), such as the Windows Command Prompt or
-the macOS Terminal. It is important that this connection is secure, such
-that the data, code, or output shared with the HPC cluster cannot be
-intercepted. This is usually achieved by using the Secure Shell (SSH)
-protocol to open an encrypted connection between the two machines.</p>
-<p>Let’s try logging into our own mini cluster now! Open the CLI of your
-choice and type the following:</p>
+<div class="section level4">
+<h4 id="registration-access">Registration / access<a class="anchor" aria-label="anchor" href="#registration-access"></a>
+</h4>
+<p>Most HPC platforms will require you to undertake some sort of
+registration process. For most local platforms, and increasingly for
+national platforms, this may result in access being granted using your
+standard institutional account via some form of login gateway. For other
+platforms, a custom account may be set up for you and you’ll be given
+details of how to login.</p>
+<p>Ultimately, you’ll need: - an address - a domain name - for the main
+computer in the cluster that users log in to - often known as the login,
+interactive or head node. This will look like an Internet web address
+without the “<a href="https://" class="external-link uri">https://</a>” prefix. For
+example, <code>ourhpc.myinstitution.ac.uk</code></p>
+<ul>
+<li><p>a username (possibly your standard institutional user
+name)</p></li>
+<li><p>a password and possibly MFA setup such as a “keypair”,
+Authenticator app setup for generating one-time codes, or a
+passkey</p></li>
+</ul>
+</div>
+<div class="section level4">
+<h4 id="logging-in">Logging in<a class="anchor" aria-label="anchor" href="#logging-in"></a>
+</h4>
+<p>HPC clusters are accessed <em>remotely</em>, meaning that the cluster
+that you are connecting to is likely to be physically located somewhere
+different.</p>
+<p>Instead, you use your own computer to access the cluster by
+establishing a <em>secure connection</em> from your laptop or desktop to
+the cluster so you can enter commands.</p>
+<p>Interaction with HPC systems typically happens through a command-line
+interface (CLI), such as the Windows Command Prompt or the macOS
+Terminal. It is important that this connection is secure, so that any
+data, code, or output sent to, or received from, the HPC cluster cannot
+be intercepted.</p>
+<p>This is usually achieved by using the Secure Shell (SSH) protocol to
+open an encrypted connection between your computer and the cluster.</p>
+<p>Let’s now try logging into our own mini cluster!</p>
+<p>You’ll need to open a command prompt or terminal (these terms are
+often used interchangeably) - both a type of Command Line Interface
+(CLI).</p>
+<p>For more information, please refer to the HPC Carpentry episode on <a href="https://hpc-carpentry.github.io/hpc-intro/11-connecting.html" target="_blank" class="external-link">Connecting Securely to an HPC Cluster</a>.</p>
+<p>Open the CLI of your choice and type the following:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="fu">ssh</span> [whatever the name ends up being]</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="fu">ssh</span> <span class="op">&lt;</span>cluster hostname<span class="op">&gt;</span></span></code></pre>
 </div>
-<p>We are now in the dedicated login node that was mentioned in the
-previous episode!</p>
-<p>For more information, please refer to the HPC Carpentry episode on <a href="https://hpc-carpentry.github.io/hpc-intro/11-connecting.html" target="_blank" class="external-link">Connecting Securely to an HPC Cluster</a>.</p>
-</div>
-<div class="section level3">
-<h3 id="transferring-files">Transferring files<a class="anchor" aria-label="anchor" href="#transferring-files"></a>
-</h3>
-<p>The login node is basically the entry to the cluster - it is not
-where we would want to store files and run jobs. As was mentioned in the
-previous episode, three of the nodes of our mini cluster act as a
-dedicated memory system. That is where we will be storing our files,
-like data and code.</p>
-<p>It is possible to transfer individual files or entire directories to
-the cluster. The simplest way to do so is the <code>scp</code> command,
-which stands for “secure copy”.</p>
+<p><em>Note that you’ll need to replace
+<code>&lt;cluster hostname&gt;</code> with the name provided by the
+course organisers since this will change depending on the network that
+the cluster is connected to.</em></p>
+<p>If this worked correctly, you should see a “<em>command prompt</em>”
+that looks something like this:</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">local$</span> scp local_file user@cluster.name:remote_destination</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">guestXXXXX@vhpc-main:~</span> $</span></code></pre>
 </div>
-<p>A more advanced option is <code>rsync</code> which allows you to
-transfer large files more quickly than <code>scp</code>.</p>
+<p>The cluster runs the Linux operating system and so this is a Linux
+shell. If you’ve never worked with the command line before, take a look
+at this <a href="https://ubuntu.com/os/docs/latest/reference/command-line/cli-cheatsheet/" class="external-link">Command-line
+cheat sheet</a> for some examples of the different commands you can
+type.</p>
+<p>We are now in the dedicated login node that was mentioned in the
+previous episode! Any commands that you type here are being run on the
+login node of the cluster itself. For any key that you type on your
+keyboard while in this window, a message is being sent across the SSH
+connection to the cluster to tell it the key that you’ve pressed such
+that the relevant letter, number or symbol is displayed on the
+screen!</p>
+<p>We’re now going to exit from the cluster terminal to take us back to
+a command prompt on our local computer.</p>
+<p>Type <code>exit</code> and press Enter to run the command. The
+command prompt should change and the terminal window may clear, taking
+you back to a prompt on your own local computer.</p>
+</div>
+<div class="section level4">
+<h4 id="transferring-files">Transferring files<a class="anchor" aria-label="anchor" href="#transferring-files"></a>
+</h4>
+<p>The login node is basically the entry point to the cluster - it is
+not where we would want to store large data files or have the
+computation for our jobs actually run. On a busy cluster, there may be
+tens or even hundreds of users connected to this node at any point in
+time. It can’t handle all these users preparing their computations to
+run while also having enough resource to actually run computations
+itself!</p>
+<p>As was mentioned in the previous episode, three of the nodes of our
+mini cluster act as a dedicated storage system. That is where we would
+normally be storing our files, like data and code.</p>
+<p>It is possible to transfer individual files or entire directories to
+the cluster. The simplest way to do so is the <code>scp</code> command,
+which stands for “secure copy”. <code>scp</code> copies files using the
+SSH “protocol”. This means that the same secure connection used to give
+you a command prompt on the remote cluster where you can run commands is
+also used to securely send files to the cluster.</p>
+<p>A more advanced option is <code>rsync</code> which provides more
+options than <code>scp</code> and is specifically intended for
+synchronising the contents of large numbers of files, identifying where
+files have changed on the remote system and only copying files from one
+computer to another that have changed since the last time they were
+copied.</p>
 <p>For more information, please refer to the “Transferring Files with
 Remote Computers” episode, specifically from the section <a href="https://hpc-carpentry.github.io/hpc-intro/16-transferring-files.html#transferring-single-files-and-folders-with-scp" target="_blank" class="external-link">Transferring Single Files and Folders with scp</a>
 onwards.</p>
+<p>We’ll look more at the <code>scp</code> command shortly but the
+general structure of the command is as follows:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">scp</span> <span class="op">&lt;</span>local_file<span class="op">&gt;</span> user@cluster.name:remote_destination   <span class="co"># to transfer a local file to a remote cluster</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="fu">scp</span> user@cluster.name:/path/to/file/on/cluster ./   <span class="co"># to transfer remote file on the cluster to the current location on the local system</span></span></code></pre>
+</div>
+<div id="why-do-we-want-to-copy-files-tofrom-the-cluster" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="why-do-we-want-to-copy-files-tofrom-the-cluster" class="callout-inner">
+<h3 class="callout-title">Why do we want to copy files to/from the
+cluster?</h3>
+<div class="callout-content">
+<p>A large cluster may have lots of specialist research codes
+pre-installed on it. However, researchers frequently write their own
+code that they want to run on a High-Performance Computing platform.</p>
+<p>Today, researchers will normally have their code stored in some sort
+of cloud-based code repository and there will be options to pull that
+code onto the cluster from directly in the terminal window once
+connected to the cluster.</p>
+<p>However, it’s still common to want to copy your code from your local
+computer to a cluster. It’s also very common to want to copy files back
+from the cluster to your computer that contain results, after a
+computation has completed.</p>
+<p>For this reason, it’s useful to understand how to copy files to and
+from a remote cluster.</p>
+</div>
+</div>
+</div>
 <!-- would this be a good place to talk about back-ups?-->
 </div>
-<div class="section level3">
-<h3 id="compiling-the-code">Compiling the code<a class="anchor" aria-label="anchor" href="#compiling-the-code"></a>
-</h3>
-<p>When humans write code, they use programming languages that are
-fairly straightforward for them to interpret. However, computers aren’t
-able to understand this! Different programming languages take different
-approaches to how they turn human-readable instructions to
-machine-readable ones, leading to the distinction between
-<em>compiled</em> languages and <em>interpreted</em> ones. In compiled
-languages (like C, C++ and Fortran), a distinct step is required after
-the code is written and before it is executed. During compilation, the
-human-readable instructions are turned to binary code (1s and 0s) that
-the computer can read. Interpreted languages (like Python, R, and
-MATLAB) are interpreted while they are being run and do not require a
-separate step. However, compiled languages are significantly faster to
-run, which becomes more important in HPC systems that rely on
-efficiency. Thankfully, it is possible to use wrappers around
-interpreted languages, which allows researchers to write their code in,
-for example, Python and still run it on an HPC cluster in an efficient
-manner. Each language will have its own way of using wrappers, so please
-refer to the documentation of your preferred language.</p>
-<p>For more information, please refer to the <a href="https://learning.rc.virginia.edu/notes/building-running-c-cpp-fortran/" target="_blank" class="external-link">Building and Running C/C++/Fortran Codes on HPC
-Systems</a> lesson.</p>
-</div>
-<div class="section level3">
-<h3 id="submitting-a-job-to-the-cluster">Submitting a job to the cluster<a class="anchor" aria-label="anchor" href="#submitting-a-job-to-the-cluster"></a>
-</h3>
 <div class="section level4">
 <h4 id="schedulers">Schedulers<a class="anchor" aria-label="anchor" href="#schedulers"></a>
 </h4>
@@ -1860,24 +1972,424 @@ Systems</a> lesson.</p>
 
 batch versus interactive
 -->
+<p>Before we go on to do anything more with the cluster itself, it’s
+time to introduce the concept of a job scheduler.</p>
+<p>On your desktop or laptop computer, you’re the only user. You might
+be running several apps at the same time (maybe writing a document,
+while emails are arriving in the background, while you’re also listening
+to some music!). Despite all these things happening at once, none of
+them, in their own right, are especially taxing for a modern computer so
+your computers processer is rapidly switching back and forth between
+different tasks to keep everything running, and probably it still has
+some spare capacity too!</p>
+<p>HPC clusters are designed to handle computationally-intensive or
+data-intensive tasks. These tasks are designed to take advantage of as
+much resource as they have available to them - this is, after all the
+reason for using HPC in the first place!</p>
+<p>However, for this reason, what runs on each HPC cluster node needs to
+be carefully managed. If you have a task that will consume all of the
+CPU power of 8 cluster nodes for 10 hours, nothing else can be allowed
+to run on those nodes at that same time or they’ll become overloaded and
+ultimately the node will probably grind to a halt or a error will occur
+causing tasks to fail.</p>
+<p>To deal with this, HPC clusters have traditionally been managed by a
+“batch scheduler” or “job scheduler”. These are programs that run on the
+cluster, keeping an inventory of all the cluster’s nodes and their
+capacity in terms of a number of CPU cores, memory, etc.</p>
+<p>When a user wants to run a job, they prepare a <em><strong>job
+script</strong></em> which tells the job scheduler not just what to run,
+but also provides a set of information on the capacity requirements of
+the job - how many CPU cores/nodes it needs and how much memory. The
+scheduler is then responsible for putting the job into a queue and
+identifying when sufficient resources are available and which nodes the
+job should be run on. Once resources are available, the scheduler
+initiates the running of the job.</p>
+<p>Commonly used job schedulers for HPC clusters include:</p>
+<ul>
+<li><p><a href="https://slurm.schedmd.com/overview.html" class="external-link">Slurm Workload
+Manager</a></p></li>
+<li><p><a href="https://www.siemens.com/en-gb/products/hpcworks/pbs-professional/" class="external-link">PBS
+Professional</a></p></li>
+<li><p><a href="https://www.ibm.com/docs/en/spectrum-lsf/10.1.0?topic=lsf-session-scheduler" class="external-link">IBM
+Spectrum LSF Session Scheduler</a></p></li>
+</ul>
 <!--
 Call-outs to consider including
 
 - TREs
 - data security
-- software licencsing (including per-core licensing)
--->
+- software licensing (including per-core licensing)
+--><div id="additional-topics-for-discussion" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="additional-topics-for-discussion" class="callout-inner">
+<h3 class="callout-title">Additional topics for discussion</h3>
+<div class="callout-content">
+<p>High Performance Computing is a large and complex field and there are
+many more areas that we could go into but don’t have time to discuss in
+the context of this short course. Nonetheless, we flag a few areas here
+that you might want to investigate if they’re relevant to your work.</p>
+<p><strong>Data Security:</strong> If you’re working in a field that
+involves sensitive or personal data, there are many things you’ll need
+to think about when working on remote platforms. This is an advanced
+topic and there should be staff at your university who can offer advice
+on this topic. It’s very dependent on the specific type(s) of data
+you’re working with and the analysis you’re intending to undertake.</p>
+<p>As an aside, there is a more fundamental aspect of data security -
+ensuring you don’t lose critical data that may have taken a significant
+amount of time to collect or compute! You should ensure you understand
+the types of storage on the platform you’re using and how it works. Many
+HPC platforms will provide high performance “scratch” or temporary
+storage space that is used for storage of data from running jobs. Once a
+job completes, you may need to move your data from that location to a
+more permanent location or it may be deleted automatically after a short
+period of time.</p>
+<p><strong>Trusted Research Environments (TREs):</strong> Another area
+relating to secure and sensitive data - TREs are special computing
+environments designed for working with data that has to be kept highly
+secure, often on very specific platforms, and can’t be transferred
+elsewhere. A TRE will generally provide you with access to some sort of
+remote computing environment in which you can undertake your
+computations and this environment may be linked to or hosted on HPC
+infrastructure ensuring that you have access to large-scale computing
+power.</p>
+<p><strong>Software licensing:</strong> Much research HPC computation
+take place using open source software. However, there are cases where
+commercial applications need to be run. These can present a number of
+complexities. One of these is licensing. Very specialist commercial
+software will be licensed in different ways but it is often not tied to
+one specific user since this would be impractical on a large shared
+computing platform. One approach that is used widely is per-core
+licensing. The software licence will allow the software to be run on a
+maximum of a given number of computing cores. In this case, a scheduler
+may also need to manage this aspect of jobs too, in order to ensure that
+sufficient core-licenses are available for a user to run their requested
+job.</p>
+<p><strong>Further reading:</strong> These are just some of the many
+advanced areas that relate to HPC and we encourage you to search for
+online resources and local institutional resources for any of these
+areas (and more) that may be of interest to you or may relate to the use
+of HPC by potential users that you may be supporting.</p>
+</div>
+</div>
+</div>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
 </div>
 </div>
-</section></section><section id="aio-4-responsible-hpc"><p>Content from <a href="4-responsible-hpc.html">How to use HPC resources responsibly</a></p>
+</section></section><section id="aio-4-hpc-exercise"><p>Content from <a href="4-hpc-exercise.html">Exercise: Running a simple HPC job</a></p>
 <hr>
-<p>Last updated on 2026-11-17 |
+<p>Last updated on 2026-12-17 |
 
-        <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/4-responsible-hpc.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+        <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/4-hpc-exercise.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>How do I get some code onto a cluster and build it?</li>
+<li>How do I run an example job?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Run an actual cluster job via a batch scheduler.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section><h2 class="section-heading" id="hpc-excercise-computing-the-mandelbrot-set">HPC Excercise: Computing the Mandelbrot set<a class="anchor" aria-label="anchor" href="#hpc-excercise-computing-the-mandelbrot-set"></a>
+</h2>
+<hr class="half-width">
+<p>Now let’s return to our work with the cluster and get to grips with
+running a simple job.</p>
+<p>We’re going to calculate and plot the Mandelbrot set.</p>
+<div id="calculating-the-mandelbrot-set-in-parallel" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="calculating-the-mandelbrot-set-in-parallel" class="callout-inner">
+<h3 class="callout-title">Calculating the Mandelbrot set (in
+parallel!)</h3>
+<div class="callout-content">
+<p>The code we’re going to run is a simplistic parallel implementation
+of the Mandelbrot calculation. It takes the space over which the
+calculation is going to be carried out and splits it into horizontal
+“slices”, based on the number of processors requested for the
+computation.</p>
+<p>Each of these slices is distributed to a separate processor core in
+the cluster using the Message Passing Interface.</p>
+<p>Once each CPU has done its computation, the results are sent back to
+the core elected as the main core of the set, where the pieces are
+combined and a final output image is generated.</p>
+<p>This code is somewhat inefficient since it iteratively calculates a
+small bit of each slice at a time, before sending that back to the main
+core. This introduces more communication between the nodes than is
+necessary but it is useful as a demonstration of how parallel
+computations are undertaken.</p>
+</div>
+</div>
+</div>
+<div class="section level4">
+<h4 id="get-the-code">1. Get the code<a class="anchor" aria-label="anchor" href="#get-the-code"></a>
+</h4>
+<p>Download the single C file containing the code and save it to your
+Downloads folder.</p>
+<p><a href="https://drive.google.com/uc?export=download&amp;id=1fXQg1STKZBDAaUf-9sDcPoDggPbEnM6m" class="external-link">Download
+the example code</a></p>
+</div>
+<div class="section level4">
+<h4 id="upload-the-code-to-your-user-account-on-the-cluster">2. Upload the code to your user account on the cluster<a class="anchor" aria-label="anchor" href="#upload-the-code-to-your-user-account-on-the-cluster"></a>
+</h4>
+<p>Here we’re going to use the approach we looked at in the previous
+episode to copy this code to the cluster using Secure Copy
+(<code>scp</code>).</p>
+<p>Reopen or switch to your terminal window that you opened previously.
+Use the <code>cd</code> command to change to the Downloads directory
+(where you just downloaded the file to).</p>
+<p>On a Mac, your <code>Downloads</code> directory is likely to be
+<code>/Users/&lt;your username&gt;/Downloads</code>, on Windows, the
+standard path will be the same but if you’re using the Windows Command
+Prompt, then you’ll probably need to replace the forward slash
+(<code>/</code>) separators with backslash (<code>\</code>). You should
+end up with commands similar to the following.</p>
+<p>(_Note that in our terminal examples, we use <code>$</code> to
+represent the terminal prompt, you won’t actually type the dollar sign,
+this just denotes that you’re entering a command into the terminal.)</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">$</span> cd /Users/<span class="op">&lt;</span>my username<span class="op">&gt;</span>/Downloads</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="ex">$</span> scp ./mandelbrot-mpi-slurm.c guestXXXXX@cluster.name:mandelbrot-mpi-slurm.c</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="ex">password:</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="ex">mandelbrot-mpi-slurm.c</span>                                            100% 6684   425.5KB/s   00:00</span></code></pre>
+</div>
+</div>
+<div class="section level4">
+<h4 id="log-in-to-the-cluster-and-build-the-code-executable-so-we-can-run-it">3. Log in to the cluster and build the code executable so we can run
+it<a class="anchor" aria-label="anchor" href="#log-in-to-the-cluster-and-build-the-code-executable-so-we-can-run-it"></a>
+</h4>
+<p>As we tried in the previous section, open a remote Secure Shell
+session on the cluster using the SSH command:</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">$</span> ssh guestXXXXX@cluster.name</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="ex">guestXXXXX@vhpc-main:~</span> $</span></code></pre>
+</div>
+<p>Now we’ll create a folder in which to work, move the code there and
+“compile” the code. This will generate an executable program file that
+the cluster can run from the raw C programming code that we
+uploaded.</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="ex">$</span> ls</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="ex">mandelbrot-mpi-slurm.c</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="ex">$</span> mkdir mandelbrot</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a><span class="ex">$</span> mv mandelbrot-mpi-slurm.c mandelbrot/</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a><span class="ex">$</span> cd mandelbrot</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a><span class="ex">$</span> pwd</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a><span class="ex">/home/guestXXXXX/mandelbrot</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a><span class="ex">$</span> ls</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a><span class="ex">mandelbrot-mpi-slurm.c</span></span></code></pre>
+</div>
+<p>Now we’re going to use a special version of the C compiler that’s
+installed on the cluster that is specificially designed for compiling
+parallel programs that use Message Passing Interface:</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">$</span> mpicc mandelbrot-mpi-slurm.c <span class="at">-o</span> mandelbrot-mpi-slurm</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="ex">$</span> ls</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="ex">mandelbrot-mpi-slurm</span>  mandelbrot-mpi-slurm.c</span></code></pre>
+</div>
+<p><code>mandelbrot-mpi-slurm</code> is our executable file that the
+cluster will run.</p>
+</div>
+<div class="section level4">
+<h4 id="create-our-job-submission-script">4. Create our job submission script<a class="anchor" aria-label="anchor" href="#create-our-job-submission-script"></a>
+</h4>
+<p>Before we can run our cluster job, we need to create a job script
+that will tell the cluster what resources we need to run the job and
+what executable file it should run.</p>
+<p>We’re going to use a very simple text editor called <code>nano</code>
+to create this file.</p>
+<p>Run <code>nano mandelbrot.slurm</code> at your terminal to open a new
+text file named <code>manderbrot.slurm</code> for editing.</p>
+<p>Into this file we’re going to add the following content:</p>
+<pre><code>#!/bin/bash
+#SBATCH --job-name=mandelbrot-guestXXXXX
+#SBATCH --nodes=8
+#SBATCH --ntasks-per-node=2
+#SBATCH --time=00:05:00
+#SBATCH --output=mandelbrot_guestXXXXX_%j.out
+
+# Use mpirun to launch the code across all 8 allocated cores
+mpirun ./mandelbrot-mpi-slurm</code></pre>
+<p>To save this file and exit <code>nano</code>, hold down the Ctrl (or
+‘control’) key and press x. You’ll then be asked if you want to “save
+modified buffers’. Press y to say that we want to save. You’ll then be
+asked to confirm the file name. This should be the file name we already
+specified so you can just press Enter.</p>
+<p>Let’s now take a quick look at this job script. The
+<code>#SBATCH</code> items at the top are key. They are directives that
+the Slurm job scheduler will read.</p>
+<p><code>#SBATCH --job-name=mandelbrot-guestXXXXX</code></p>
+<p>Here we’re assigning the job a name, this is important so you know
+which job is yours if you look at a long list of running or queued
+jobs.</p>
+<p><code>#SBATCH --nodes=8</code></p>
+<p>Next we’re saying how many nodes we want the job to run across, in
+this case 8. Note that this is not the number of cores (in the case of
+our cluster, each node has 4 cores). This is the number of actual
+Raspberry Pi nodes that our job will run on.</p>
+<p><code>#SBATCH --ntasks-per-node=2</code></p>
+<p>This is the bit where we say how many “tasks” we want to run on each
+node, in the case of this code, this will map directly to the number of
+cores we want to use out of the 4 on each Raspberry Pi node.</p>
+<p><code>#SBATCH --time=00:05:00</code></p>
+<p>This says how long we expect the job to take to run. In reality it’ll
+take around 25 seconds, but we set the timer to 5 minutes. If the job
+were to run for longer than this, Slurm will probably cancel it but this
+depends on local policies and configuration.</p>
+<p><code>#SBATCH --output=mandelbrot_guestXXXXX_%j.out</code></p>
+<p>Finally we specify a file to put any output information into. This
+might be text output generated by the program, or it might be error
+messages if something were to fail with the code, for example. Note the
+<code>%j</code> towards the end of the file name. When you submit a job
+to the cluster, it is assigned a job ID. So that you can differentiate
+between the output from multiple runs of the task, the file will have
+the <code>%j</code> replaced with the job number.</p>
+</div>
+<div class="section level4">
+<h4 id="running-our-job">5. Running our job<a class="anchor" aria-label="anchor" href="#running-our-job"></a>
+</h4>
+<p>We’ll first check we’re in the right location and that we have all
+the necessary files present.</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">$</span> ls</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">mandelbrot-mpi-slurm</span>  mandelbrot-mpi-slurm.c  mandelbrot.slurm</span></code></pre>
+</div>
+<p>We’re also going to highlight some simple Slurm commands at this
+point:</p>
+<ul>
+<li><p><code>squeue</code> will show us the job queue and the status of
+our job(s)</p></li>
+<li><p><code>sbatch</code> is the command we’ll use to submit a batch
+job.</p></li>
+<li><p><code>sinfo</code>, which may only be available to cluster
+administrators, shows the availability of nodes in the cluster.</p></li>
+</ul>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">$</span> sinfo</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="ex">PARTITION</span> AVAIL  TIMELIMIT  NODES  STATE NODELIST</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a><span class="ex">normal*</span>      up 1-00:00:00      4  down<span class="pp">*</span> vhpc<span class="pp">[</span><span class="ss">09</span><span class="pp">-</span><span class="ss">12</span><span class="pp">]</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1" aria-label="code-block-7-4"></a><span class="ex">normal*</span>      up 1-00:00:00      8   idle vhpc<span class="pp">[</span><span class="ss">01</span><span class="pp">-</span><span class="ss">08</span><span class="pp">]</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1" aria-label="code-block-7-5"></a></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1" aria-label="code-block-7-6"></a><span class="ex">$</span> squeue</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1" aria-label="code-block-7-7"></a>    <span class="ex">JOBID</span> PARTITION     NAME     USER ST       TIME  NODES NODELIST<span class="er">(</span><span class="ex">REASON</span><span class="kw">)</span></span></code></pre>
+</div>
+<p>Now let’s run the job:</p>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">$</span> sbatch mandelbrot.slurm </span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">Submitted</span> batch job 1123</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a><span class="ex">$</span> squeue</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a>     <span class="ex">JOBID</span> PARTITION     NAME     USER   ST      TIME  NODES NODELIST<span class="er">(</span><span class="ex">REASON</span><span class="kw">)</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1" aria-label="code-block-8-6"></a>      <span class="ex">1123</span>    normal mandelbr guestXXXX  R       0:02      8 vhpc<span class="pp">[</span><span class="ss">01</span><span class="pp">-</span><span class="ss">08</span><span class="pp">]</span></span></code></pre>
+</div>
+<p>We can now wait for our job to complete and once it’s done, we should
+see the generated output file <code>mandelbrot.ppm</code> and the job
+output text file, in the case of the above sample job,
+<code>mandelbrot_guestXXXXX_1123.out</code>.</p>
+<div class="codewrapper sourceCode" id="cb9">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="ex">$</span> ls</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1" aria-label="code-block-9-2"></a><span class="ex">mandelbrot_guestXXXXX_1123.out</span>  mandelbrot-mpi-slurm  mandelbrot-mpi-slurm.c  mandelbrot.ppm  mandelbrot.slurm</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1" aria-label="code-block-9-3"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1" aria-label="code-block-9-4"></a><span class="ex">$</span> cat mandelbrot_guestXXXXX_1123.out</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1" aria-label="code-block-9-5"></a><span class="ex">Rendered</span> 5000x4000 fractal with 16 processes in 14.822876 seconds.</span></code></pre>
+</div>
+</div>
+<div class="section level4">
+<h4 id="postprocessing-and-output-file-retrieval">6. Postprocessing and output file retrieval<a class="anchor" aria-label="anchor" href="#postprocessing-and-output-file-retrieval"></a>
+</h4>
+<p>Now we’re going to do some quick postprocessing on our output which
+is in a very simple image format “ppm”. We’ll convert it to JPG format
+so that it can be viewed easily in any image viewing package on our own
+laptop or desktop. We’re going to use the very flexible image processing
+tool called “imagemagick” and it’s <code>convert</code> command-line
+tool.</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="ex">$</span> convert mandelbrot.ppm mandelbrot.jpg</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1" aria-label="code-block-10-3"></a><span class="ex">$</span> ls</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1" aria-label="code-block-10-4"></a><span class="ex">mandelbrot_guestXXXXX_1123.out</span>  mandelbrot.jpg  mandelbrot-mpi-slurm  mandelbrot-mpi-slurm.c  mandelbrot.ppm  mandelbrot.slurm</span></code></pre>
+</div>
+<p>Now we can exit from the cluster using the <code>exit</code> command,
+copy the output file <code>mandelbrot.jpg</code> back onto our local
+machine and see what we generated with our cluster computation!</p>
+<p>We’re now going to use the <code>scp</code> command to ‘pull’ the
+output file back from the cluster to our laptop or desktop and view
+it.</p>
+<p>Back on the local terminal on your laptop, after exiting from the
+cluster:</p>
+<div class="codewrapper sourceCode" id="cb11">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a><span class="ex">$</span> cd /Users/<span class="op">&lt;</span>my username<span class="op">&gt;</span>/Downloads</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1" aria-label="code-block-11-3"></a><span class="ex">$</span> scp guestXXXXX@cluster.name:mandelbrot/mandelbrot.jpg ./</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1" aria-label="code-block-11-4"></a><span class="ex">password:</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1" aria-label="code-block-11-5"></a><span class="ex">mandelbrot.jpg</span>                     100% 1035KB   9.1MB/s   00:00</span></code></pre>
+</div>
+<p>Now let’s take a look at our output and see what we’ve computed!</p>
+<p>This was an example of the full end-to-end process of setting up and
+running a simple parallel job on an HPC-like cluster. In a real
+large-scale cluster, there would be a number of further considerations,
+job scheduler options, and more.</p>
+<p>However, this exercise has been a realistic example and we hope this
+has given you some idea of how HPC infrastructure works. <!--
+Place links that you need to refer to multiple times across pages here. Delete
+any links that you are not going to use.
+ --></p>
+</div>
+</section></section><section id="aio-5-responsible-hpc"><p>Content from <a href="5-responsible-hpc.html">How to use HPC resources responsibly</a></p>
+<hr>
+<p>Last updated on 2026-12-17 |
+
+        <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/5-responsible-hpc.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
           <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
         </div>
