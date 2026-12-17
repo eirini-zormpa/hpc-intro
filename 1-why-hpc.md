@@ -6,7 +6,7 @@ exercises: 10
 
 :::::::::::::::::::::::::::::::::::::: questions 
 
-- What types of research problem would benefit from using a High-Performance Computing (HPC) cluster?
+- What types of research problem can benefit from using a High-Performance Computing (HPC) cluster?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -20,33 +20,48 @@ exercises: 10
 
 ## Introduction
 
-::::::::::::::::::::::::::::::::::::: challenge 
-
-## Icebreaker questions
-
-What Digital Research Infrastructure facilities are you aware of in your institution?
-
-:::::::::::::::::::::::::::::::::
-
-Scientific research is becoming increasingly computational, relying on large datasets and advanced computing power [(Foster, 2011)](https://doi.org/10.7208/9780226038322-002){target="_blank"}.
+Scientific research is becoming increasingly computational, relying on large datasets and advanced computing power [(Foster, 2011)](https://www.degruyterbrill.com/document/doi/10.7208/9780226038322-002/html){target="_blank"}.
 This feels intuitively true, but it has also been verified by studies which have tried to quantify this change:
 One study looking at the size of medical image datasets used for research found that the size of the median dataset in 2018 was up to 10 times larger compared to 2011 ([Kiryati & Landau, 2021](https://doi.org/10.3390/jimaging7080155){target="_blank"}).
 Another study, looking at big data in industry and academia, expects the data that CERN records in a year to increase from 160 petabytes in 2018 to 800 petabytes in 2026, a more than fourfold increase of an already huge amount of data ([Clissa, Lassnig, & Rinaldi, 2023](https://doi.org/10.3389/fdata.2023.1271639){target="_blank"}).
 
 In addition to ever-growing dataset size, scientists are also increasingly turning to computational methods.
 For example, biology used to be a discipline based exclusively in a wet lab, but bioinformatics over the last few decades has become a substantial percentage of biological research.
-Or, think of meteorology - people have been trying to predict the weather for millenia, but doing so as accurately as we can now is only possible because of big data and highly complex models.
-These advances in data size and calculation complexity require _a lot_ of computing power, certainly more than an individual laptop or work station can provide.
+Or, think of meteorology - people have been trying to predict the weather for
+millennia, but doing so as accurately as we can now is only possible because of
+big data, highly complex models and large amounts of processing power.
+Indeed, the growth in data volumes and increases in calculation complexity
+require _a lot_ of computing power, certainly far more than an individual
+laptop or desktop workstation can provide.
 
-To get around this problem, researchers may turn to High-Performance Computing (HPC) which refers to the use of powerful computers and programming techniques to solve computationally-intensive tasks.
-HPC can refer to custom-built *supercomputers* or to groups of individual computers that are connected together in a network and work as a unified system, forming a *cluster*.
-We call these individual computers of a cluster *nodes*.
+::::::::::::::::::::::::::::::::::::: challenge 
+
+## Icebreaker
+
+What Digital Research Infrastructure facilities are you aware of in your institution?
+
+:::::::::::::::::::::::::::::::::
+
+
+To get around this problem, researchers may turn to High-Performance Computing
+(HPC) which refers to the use of powerful computers, often alongside specialist programming
+techniques that can support solving large numbers of computationally-intensive tasks in parallel.
+HPC infrastructure refers to custom-built *supercomputers* or other groups of individual computers that are connected together in a network and work as a unified system, forming a *cluster*.
+We call the individual computers within a cluster *nodes*.
 
 To give a taste of the benefit of using HPC over a regular computer, let's look at an example:
 A PhD student wants to cross-validate a statistical model 1,000 times.
 Running the model on a laptop once takes one hour, meaning that cross-validating it 1,000 times would take over a month!
-However, if all of the model runs happen in parallel on 1,000 nodes of an HPC cluster, the cross-validation would be complete in one hour.
-How much research can be sped up is highly dependent on how efficient the code is and how parallelisable the problem.
+However, if all of the model runs could be undertaken in parallel, say on 1,000
+nodes of an HPC cluster, the cross-validation would be complete in one hour! In
+reality each of the individual nodes of an HPC cluster is likely to be significantly
+more powerful than the PhD student's laptop so each individual run of the model
+may take rather less than one hour representing an even greater increase in speed!
+
+This is a simple example and in reality, how much a research task can be sped
+up is highly dependent on how parallelisable the problem being undertaken is,
+and how efficient the code is initially. We'll look at some of these aspects in
+more detail as we progress through the course material.
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -56,7 +71,7 @@ In each of the four following scenarios, does the researcher need access to HPC 
 
 - Analyse survey responses from 300 human participants with 10 variables.
 - Run a climate model simulation at high spatial resolution.
-- Train a modern Large Language Model to power an AI chatbot.
+- Train a substantial, modern Large Language Model to power an AI chatbot.
 - Run a simple regression on CSV data (50 MB).
 
 :::::::::::::::::::::::: solution 
@@ -65,12 +80,63 @@ In each of the four following scenarios, does the researcher need access to HPC 
 
 - Analyse survey responses from 300 human participants.
   - Answer: laptop
+  - Discussion: While we don't have any detail of what the researcher is doing
+    here, we know that there are 10 variables per response and 300
+    responses. This represents a very small amount of data in modern
+    computational terms. Even though it may take a quite some time for a human to
+    work through all of these responses and look at them, for even a modest
+    laptop computer, basic charting of results or simple analysis of the data
+    is likely to be very straightforward and represent only a matter of seconds
+    worth of computing time.
+
 - Run a climate model simulation at high spatial resolution.
   - Answer: HPC
-- Train a Large Language Model.
+  - Discussion: A climate model simulation will generally
+    involve the processing of very large amounts of data from different
+    sources. As the resolution increases, especially in a three-dimensional
+    model, the amount of computation scales very rapidly. While this is very
+    much dependent on the problem, undertaking such computations is a classic
+    example of something that can benefit from access to very large-scale
+    computing resources. This [brief history of the UK Met
+    Office](https://www.metoffice.gov.uk/about-us/who-we-are/our-history)
+    highlights how their first computer was purchased in 1959 and how
+    supercomputers have contributed to major climate science advances over the
+    years.
+
+- Train a substantial Large Language Model.
   - Answer: HPC
+  - Discussion: Large Language Models have grown rapidly in prominence over the
+    last few years as the AI "boom" has developed. The amount of computing
+    capacity required by AI and the huge data centres being built around the
+    world to support it demonstrate that this is an example of something that
+    requires HPC resources. Training AI models is also an example of something
+    that can benefit from a specialist type of processing hardware - Graphics
+    Processing Units (GPUs). The design of GPUs means that they are especially
+    good at particular types of mathematical calculations, with linear algebra
+    being one example. This represents a key part of the computation
+    required when training an LLM. GPU hardware is therefore very well placed
+    to undertake LLM training. While the training of very small-scale "toy"
+    LLMs for teaching purposes can be undertaken on individual computers,
+    training a practical LLM that can be used to power a chatbot would require
+    much larger quantities of data and an associated large amount of
+    computation. As an example, estimates suggest that training a multi-billion
+    parameter open LLM can consume anything from several thousand to over a
+    million hours of GPU processing time. For the largest models, the cost of
+    the resources required to run such computations can run to many millions of
+    dollars! ([REF](https://aisuperior.com/cost-of-training-llm-from-scratch/)).
+
 - Run a simple regression on CSV data (50 MB).
   - Answer: laptop
+  - Discussion: This takes us back to the first scenario. While 50MB
+    (50 Megabytes - ~50 million bytes) of data may sound like a lot, by modern
+    standards, this is a small amount of data representing a tiny amount of the
+    available storage space and only a small fraction of the amount of working
+    memory in modern laptops. Our laptops and desktop computers frequently
+    process more than this amount of data when loading a program, for example.
+    We're told that the computation is a "simple regression" so we can assume
+    that it doesn't represent an especially large amount of processing and
+    alongside the very manageable volume of data for a laptop, we can assume
+    this computation can be handled by the resources offered by a laptop.
 
 :::::::::::::::::::::::::::::::::
 
@@ -78,16 +144,19 @@ In each of the four following scenarios, does the researcher need access to HPC 
 
 ## Case studies
 
-Let's now look at some specific cases in which the use of an HPC cluster enabled impactful research.
+Let's now look at some specific example cases in which the use of an HPC
+cluster has enabled impactful research.
 
 ::: tab
 
 ### Case study 1: Physics
 
-Most of us will remember the excitement that surrounded the release of the first image of a black hole, captured in 2019.
-That was the black hole in the centre of the M87 galaxy; although not as widely reported on, an image of SgrA*, the black hole in the centre of our own galaxy, was also captured in 2022.
+You may remember the excitement that surrounded the release of the first image of a black hole, captured in 2019.
+That was the black hole in the centre of the M87 galaxy; although not as widely
+reported on, an image of Sgr A\*, the black hole in the centre of our own
+galaxy, was also captured in 2022.
 The existence of black holes was first posited over a century ago but, while they had been previously observed *indirectly*, 2019 was the first visual confirmation that black holes actually exist.
-HPC underlies multiple of the steps involved in creating these images,
+HPC underlies several of the steps involved in creating these images,
 images which provide strong evidence for Einstein's theory of general relativity and have implications for our understanding of the universe.
 
 **Why study black holes?**
@@ -105,26 +174,29 @@ That is because when something enters the boundary of the black hole (the _event
 As such, the black hole is essentially dark - there is almost nothing to photograph.
 Around the black hole is a structure called an _accretion disk_, a hot disk of gas which is the fuel and main light source of the black hole.
 The gas swirls around the black hole and gradually moves from the outer part of the disk to its inner edge, where it falls into the event horizon.
-The dark zone produced by this is known as the event horizon _shadow_ which is what we see in the images of the M87* and SgrA*.
+The dark zone produced by this is known as the event horizon _shadow_ which is
+what we see in the images of the M87\* and Sgr A\*.
 
 Notably these are not photographs.
 They are radiolight **images**, the result of complex observational and computational interpretation.
 To create them, data were collected using eight pre-existing radio telescopes located across the Earth and connected with a technique called very-long-baseline interferometry.
 This technique synchronises the telescopes and exploits the rotation of the Earth to form a virtual, Earth-size telescope called the Event Horizon Telescope.
 This size is required to be able to achieve the extraordinary resolution needed to image the black holes at the centre of M87 and our own Milky Way.
-The data used in the creation of these pictures were collected in 2017, but the image of M87* was not released until 2019, meaning it took two years for researchers to process the data and generate the image.
-The image of SgrA* took even longer at five years.
+The data used in the creation of these pictures were collected in 2017, but the image of M87\* was not released until 2019, meaning it took two years for researchers to process the data and generate the image.
+The image of Sgr A\* took even longer at five years.
 The research teams involved in these projects were international and numbering 200+ specialists.
 
 These images are an impressive feat of engineering, computing and international collaboration and, arguably, their impact extends beyond their contributions to the field of astrophysics.
 Black holes, shrouded in mystery, can capture the public imagination in a way that is rare for scientific inquiry.
 As a quick way to gauge the interest the 2019 black hole image generated, we can look at trends in Google searches for the term "black hole".
-April 2019, when the M87* image was published, is the peak in worldwide searches for "black hole" since 2004, with the relative search interest being 5 times that of the second highest peak.
-This is an imperfect tool, but it does show the impact the story had on the public.
+April 2019, when the M87\* image was published, is the peak in worldwide searches for "black hole" since 2004, with the relative search interest being 5 times that of the second highest peak.
+While this is an imperfect metric, it does give an example of the impact the story had on the public.
 Perhaps the thrill surrounding such discoveries can help engage the public with science and foster a trust in experts that has been declining.
 It should also be mentioned that the face tied to this discovery was that of Dr Katie Bouman, now a Professor of Computing and Mathematical Sciences at Caltech, which feels significant given the general underrepresentation of women in STEM.
 
-![Image of the black hole SgrA*, from the [Event Horizon Telescope website.](https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy)](files/black-hole-sgra.png)
+![Image of the black hole Sgr A\*, from the [Event Horizon Telescope
+website](https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy).
+Image credit: EHT Collaboration. CC-BY 4.0](files/black-hole-sgra.png)
 
 **How did HPC contribute?**
 
@@ -137,30 +209,33 @@ Processing this amount of raw interferometric data to transform it into an image
 
 HPC systems combined and calibrated the data from multiple telescopes, reconstructed images from sparse and noisy measurements, and compared the results against extensive libraries of astrophysical simulations.
 As mentioned previously, these images are not direct photographs - they require theoretical work, e.g. simulating how superheated, electrically-charged gas swirls around the black hole, from its outer part to its inner edge and finally falling into the event horizon to generate the shadow we see.
-Independent teams also used different computational imaging methods to verify that the observed ring structure was real and not an artifact of processing.
-The calculations supporting such theoretical work was undertaken using supercomputers located around the world, such as the German Tier-0 systems SuperMUC in Garching and the American NSF Frontera supercomputer and Open Science Grid.
-A statistic that does a great job of illustrating the magnitude of computing power necessary for this work is that a single analysis, done as part of verifying the SgrA* image, required 100 million CPU hours, spread across the two aforementioned NSF supercomputers.
+Independent teams also used different computational imaging methods to verify that the observed ring structure was real and not an artefact of processing.
+The calculations supporting such theoretical work were undertaken using supercomputers located around the world, such as the German Tier-0 systems SuperMUC in Garching and the American NSF Frontera supercomputer and Open Science Grid.
+A statistic that does a great job of illustrating the magnitude of computing
+power necessary for this work is that a single analysis, done as part of
+verifying the Sgr A\* image, required 100 million CPU hours, spread across the
+two aforementioned NSF supercomputers.
 
 **Sources and further reading**
 
 - Press release (April 10, 2019): Astronomers Capture First Image of a Black Hole ([link to press release on EHT website](https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole){target="_blank"}).
-- Why is it important to study black holes? What is there to learn from the EHT observations? ([link to the Event Horizon Telescape FAQ](https://eventhorizontelescope.org/faq/why-it-important-study-black-holes-what-there-be-learned-eht-observations){target="_blank"}).
-- How much data is recorded during an observation and how is it transferred to the central processing facilities? ([link to the Event Horizon Telescape FAQ](https://eventhorizontelescope.org/faq){target="_blank"}).
+- Why is it important to study black holes? What is there to learn from the EHT observations? ([link to the Event Horizon Telescope FAQ](https://eventhorizontelescope.org/faq/why-it-important-study-black-holes-what-there-be-learned-eht-observations){target="_blank"}).
+- How much data is recorded during an observation and how is it transferred to the central processing facilities? ([link to the Event Horizon Telescope FAQ](https://eventhorizontelescope.org/faq){target="_blank"}).
 - HPC supports first black hole image ([link to Partnership for Advanced Computing in Europe (PRACE) website](https://prace-ri.eu/hpc-supports-first-black-hole-image/)).
 - Event Horizon Telescope Technology ([link to the EHT website on Technology topics](https://eventhorizontelescope.org/technology){target="_blank"}).
 - We got it! Astronomers reveal first image of the black hole at the heart of our galaxy ([link to NSF website](https://www.nsf.gov/news/we-got-it-astronomers-reveal-first-image-black-hole-heart){target="_blank"}).
 - Anatomy of a Black Hole ([link to NASA website](https://science.nasa.gov/universe/black-holes/anatomy/){target="_blank"}).
 
 ### Case study 2: Biology
-Another well-publicised piece of research that made heavy use of HPC is AlphaFold.
+Another well-publicised piece of research that made heavy use of HPC is [AlphaFold](https://deepmind.google/science/alphafold/).
 AlphaFold is a machine learning model that is highly accurate in predicting the 3D structure of proteins.
 
 **What do proteins do?**
 
 Proteins underpin life.
 Although proteins can be represented as a linear sequence of amino acids, their function depends on how they fold, i.e. their precise 3D structure.
-Insights into the structure, and thus the function of a protein is critical for understanding biological processes, from diseases that affect humans to bacteria that are found in our environment.
-Understanding these processes can then be used in a wide range of applications, from drug discovery to fighting environmental pollution.
+Insights into the structure, and thus the function of a protein, are critical for understanding biological processes, from diseases that affect humans to bacteria that are found in our environment.
+Understanding of these processes can then be used in a wide range of applications, from drug discovery to fighting environmental pollution.
 Indeed, the scientific breakthroughs that AlphaFold has enabled have contributed to combatting antibiotic resistance, developing malaria treatments, and creating enzymes to fight plastic pollution.
 
 The first time a protein's structure was determined was back in 1958.
@@ -190,10 +265,11 @@ Specifically, AlphaFold is a deep neural network.
 Neural networks were inspired by the human brain, where the connections between units become strengthened or weakened through training (analogous to neurons and synapses).
 Deep neural networks consist of multiple *layers* of these artificial neurons - hundreds in the case of AlphaFold!
 During training, AlphaFold learnt how to predict a protein's 3D structure from its amino acid sequence, a task that required the iterative updating of millions of parameters.
-In practice, this meant running training jobs across 8 GPUs in parallel over hundreds of thousands of training steps.
+In practice, this meant running training jobs across 8 GPUs (Graphics
+Processing Units) in parallel over hundreds of thousands of training steps.
 Even with this level of parallelism, a single training run took about 5 days to complete.
-Even after it's trained, AlphaFold typically requires HPC to generate predictions of protein structure.
-For example, the installation instructions on the AlphaFold GitHub repository assume the existence of multiple GPUs. 
+Even after it's trained, AlphaFold typically requires significant computing
+resources to generate predictions of protein structure.
 
 **Sources and further reading**
 
@@ -204,10 +280,10 @@ For example, the installation instructions on the AlphaFold GitHub repository as
 - AlphaFold GitHub repository ([link](https://github.com/google-deepmind/alphafold){target="_blank"}).
 
 ### Case study 3: Digital Humanities
-Although HPC is most commonly used within the physical and engineering sciences, it also has the potential to make huge contributions in the fields of arts and humanities.
-An example of a large-scale project that used advanced computing in the digital humanities is *Living with Machines*, a collaboration between the British Library, the Alan Turing Institute, Queen Mary University of London, University of East Anglia, University of Exeter, University of Cambridge and King's College London and funded by the UKRI Arts and Humanities Research Council.
+Although HPC is most commonly used within the physical sciences and engineering domains, it also has the potential to make huge contributions in the fields of arts and humanities.
+An example of a large-scale project that used advanced computing in the digital humanities is [*Living with Machines*](https://livingwithmachines.ac.uk/), a collaboration between the British Library, the Alan Turing Institute, Queen Mary University of London, University of East Anglia, University of Exeter, University of Cambridge and King's College London and funded by the UKRI Arts and Humanities Research Council.
 
-Living with Machines brough together huge datasets of digitised historical documents and computational tools to study the Industrial Revolution which took place in Britain from the late 18th to the early 20th century.
+Living with Machines brought together huge datasets of digitised historical documents and computational tools to study the Industrial Revolution which took place in Britain from the late 18th to the early 20th century.
 
 **Why is the Industrial Revolution important?**
 
@@ -235,28 +311,28 @@ The size of the dataset was about 600Gb and it took about 32 hours on 6 cores to
 
 Of interest to the researchers in this case was the categorisation of patches as containing rail infrastructure versus buildings.
 A subset of 62,020 manually annotated patches was used to train, validate, and test different models.
-After a model was selected and finetuned, it was used for model inference on all 30,490,411 patches in the UK.
+After a model was selected and fine-tuned, it was used for model inference on all 30,490,411 patches in the UK.
 This took four NVIDIA Tesla K80 GPUs approximately 172 GPU hours.
 
 *DeezyMatch*
 
-`DeezyMatch` is also a free open-source Python library, this one used for string matching in historical documents.
+`DeezyMatch`, also a free open-source Python library, is used for string matching in historical documents.
 *String matching* refers to the process of matching strings (words) to a knowledge base to facilitate Natural Language Processing (NLP).
 This can be difficult to do well in historical documents because of the diversity in the appearance of the same word in different contexts.
 For example, scans of a word handwritten in cursive or printed on degraded paper will look different to how that word is stored in a database.
 Add to that changes and inconsistencies in spelling and the use of characters which have since fallen out of favour and the picture becomes very complex.
 
 `DeezyMatch` uses different types of deep neural networks, the hyperparameters of which can be configured without the code needing to be modified.
-It also does not require a model to be trained from scratch, but rather finetunes a pre-trained model; this is really useful in cases where only limited training examples are available.
+It also does not require a model to be trained from scratch, but rather fine-tunes a pre-trained model; this is really useful in cases where only limited training examples are available.
 A test case presented for `DeezyMatch` is its ability to correctly identify place names.
-In this case, HPC was used to preprocess the data and train the models (28 GPU or 54 CPU minutes) and then to generate and combine the candidate vectors, meaning the places likely referred to in the text (39 GPU or 204 CPU minutes).
+In this case, HPC was used to pre-process the data and train the models (28 GPU or 54 CPU minutes) and then to generate and combine the candidate vectors, meaning the places likely referred to in the text (39 GPU or 204 CPU minutes).
 
 *Neural language models for 19th century English*
 
 Living with Machines also released four types of neural language models trained on 19th century English.
 The data used for this was 47,685 books published between 1760 and 1900.
-The text of the books was preprocessed, separated into sentences and tokenised into 5.1 billion tokens (essentially words).
-The model we will look at here was BERT, which was trained on 4 NVIDIA Tesla K80 GPUs in parallel.
+The text of the books was pre-processed, separated into sentences and tokenised into 5.1 billion tokens (essentially words).
+The model used here was the language model BERT (Bidirectional Encoder Representations from Transformers), which was trained on 4 NVIDIA Tesla K80 GPUs in parallel.
 
 BERT was used in a range of tasks, including detecting atypical animacy, i.e. exploring the degree to which people considered machines to be animate.
 The method went as follows:
@@ -266,7 +342,7 @@ The method went as follows:
 
 Variants of this approach include annotating sentences for "humanness" (an attribute related to, but distinct from animacy) and comparing the predictions made by models trained on texts from different times (i.e. from pre 1850, 1850-1875, 1875-1890, 1890-1900, and contemporary).
 
-On a basic level, this line of inquiry can capture the implicit and changing attitudes to who is expected to do different types of work and the changing senses of ambiguous words across time.
+On a basic level, this line of enquiry can capture the implicit and changing attitudes to who is expected to do different types of work and the changing senses of ambiguous words across time.
 On a deeper level, it can tell us about how animate and/or human machines were perceived to be, with implications about how much empathy people might extend to them.
 Interestingly, but perhaps not surprisingly, in contexts that were annotated as high in animacy but low in humanness, the 19th century models would sometimes predict the word "slave" instead of "machine".
 
@@ -278,23 +354,42 @@ Interestingly, but perhaps not surprisingly, in contexts that were annotated as 
 - Neural Language Models for Nineteenth-Century English ([link to publication](https://doi.org/10.48550/arXiv.2105.11321){target="_blank"}).
 - Living Machines: A study of *atypical* animacy ([link to publication](https://aclanthology.org/2020.coling-main.400.pdf){target="_blank"}).
 - The Living Machine: A Computational Approach to the Nineteenth-Century Language of Technology ([link to publication](https://muse.jhu.edu/pub/1/article/903976){target="_blank"}).
-- When Time Makes Sense: A Historically-Aware Approach to Targeted Sense Disambiguation ([link to publication](https://aclanthology.org/2021.findings-acl.243.pdf){target="_blank"}).
+- When Time Makes Sense: A Historically-Aware Approach to Targeted Sense
+  Disambiguation ([link to
+  publication](https://aclanthology.org/2021.findings-acl.243.pdf){target="_blank"}).
+- [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
 
 :::
+
+⬆️ [View another case study](#case-studies)
 
 ::::::::::::::::::::::::::::::::::::: callout
 
 ## High-Performance Computing and Artificial Intelligence (AI)
 
-Before we get into how HPC and AI relate to one another, let's establish what we mean by "AI".
-AI is a field of computer science.
-Researchers within this field work on developing advanced computer programmes that can perform tasks that would normally require human intelligence.
-"AI" tends to refer to the most recent development from the field.
+We've mentioned Artificial Intelligence (AI) several times in the above case
+studies. Before we get into how HPC and AI relate to one another, let's
+establish what we mean by "AI".
+AI is a field of computer science. Researchers within this field work on
+developing advanced computer algorithms and tools that can perform tasks that would
+normally require human intelligence. 
+AI is often used as a general term but it represents a wide range of different
+computational processes, models and networks. These can be broadly grouped in
+to classical Machine Learning approaches and artificial neural networks used in
+Deep Learning (DL).
 
-Before 2022, AI usually referred to Machine Learning, a subfield of artificial intelligence.
-In Machine Learning, an algorithm is exposed to a large amount of data from which it tries to identify patterns and draw inferences.
+Going back 5+ years to before the widespread awareness and use of generative
+AI, Artificial Intelligence usually referred to Machine Learning (ML), a subfield of
+artificial intelligence, and a range of classical ML models for various
+types of regression, clustering and classification of data.
+
+Such algorithms are exposed to a large amount of data from which they undertake
+tasks such as identifying patterns and clusters, grouping data, or predicting
+additional data points.
+
+
 For example, an algorithm may be trained on a large number of scans depicting cancerous or non-cancerous tumours.
-Through training, the algorithm startes to associate features of the scans with the presence or absence or cancer.
+Through training, the algorithm starts to associate features of the scans with the presence or absence or cancer.
 Crucially, these associations can be correct or incorrect.
 After training is complete, the algorithm is exposed to a new set of scans to test whether it accurately classifies the tumours as being cancerous or not.
 Different parameters of the algorithm can then be tuned to achieve higher testing performance.
@@ -315,6 +410,8 @@ As such, AI and HPC are in a symbiotic relationship, where AI methods require HP
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+## References
+- Foster, I. (2011). How Computation Changes Research. In T. Bartscherer & R. Coover (Ed.), Switching Codes: Thinking Through Digital Technology in the Humanities and the Arts (pp. 15-37). Chicago: University of Chicago Press. Accessed on 17 December 2026 on link https://www.degruyterbrill.com/document/doi/10.7208/9780226038322-002/html
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
