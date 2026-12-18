@@ -375,7 +375,7 @@
         
 <section id="aio-1-why-hpc"><p>Content from <a href="1-why-hpc.html">Why use HPC?</a></p>
 <hr>
-<p>Last updated on 2026-12-17 |
+<p>Last updated on 2026-12-18 |
 
         <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/1-why-hpc.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -497,7 +497,7 @@ chatbot.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ul>
 <li>Analyse survey responses from 300 human participants.
@@ -598,7 +598,7 @@ HPC cluster has enabled impactful research.</p>
 </button>
 </div>
 </nav><div id="nav-tabContent-1" class="tab-content">
-<div id="nav-tabpanel-1-1" class="tab-pane show active" role="tabpanel" aria-labelledby="nav-tab-1-1">
+<div id="nav-tabpanel-1-1" class="tab-pane show active" aria-labelledby="nav-tab-1-1" role="tabpanel">
 <p>You may remember the excitement that surrounded the release of the
 first image of a black hole, captured in 2019. That was the black hole
 in the centre of the M87 galaxy; although not as widely reported on, an
@@ -717,7 +717,7 @@ heart of our galaxy (<a href="https://www.nsf.gov/news/we-got-it-astronomers-rev
 <li>Anatomy of a Black Hole (<a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" class="external-link">link to NASA website</a>).</li>
 </ul>
 </div>
-<div id="nav-tabpanel-1-2" class="tab-pane" role="tabpanel" aria-labelledby="nav-tab-1-2">
+<div id="nav-tabpanel-1-2" class="tab-pane" aria-labelledby="nav-tab-1-2" role="tabpanel">
 <p>Another well-publicised piece of research that made heavy use of HPC
 is <a href="https://deepmind.google/science/alphafold/" class="external-link">AlphaFold</a>.
 AlphaFold is a machine learning model that is highly accurate in
@@ -798,7 +798,7 @@ EMBL-EBI database</a>)</li>
 <li>AlphaFold GitHub repository (<a href="https://github.com/google-deepmind/alphafold" target="_blank" class="external-link">link</a>).</li>
 </ul>
 </div>
-<div id="nav-tabpanel-1-3" class="tab-pane" role="tabpanel" aria-labelledby="nav-tab-1-3">
+<div id="nav-tabpanel-1-3" class="tab-pane" aria-labelledby="nav-tab-1-3" role="tabpanel">
 <p>Although HPC is most commonly used within the physical sciences and
 engineering domains, it also has the potential to make huge
 contributions in the fields of arts and humanities. An example of a
@@ -1020,7 +1020,7 @@ any links that you are not going to use.
  -->
 </section></section><section id="aio-2-what-is-hpc"><p>Content from <a href="2-what-is-hpc.html">What is HPC?</a></p>
 <hr>
-<p>Last updated on 2026-12-17 |
+<p>Last updated on 2026-12-18 |
 
         <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/2-what-is-hpc.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1186,7 +1186,7 @@ Enes Ayhan</a> on
 </h4>
 <p>The mini HPC cluster consists of a total of 36 nodes. Each of these
 nodes is a “Raspberry Pi 5” computer - a small, low-cost, low-power
-“single board” computer. The Raspbery Pi was first launched in 2012 as
+“single board” computer. The Raspberry Pi was first launched in 2012 as
 very low-cost, simple, small, computer that aimed to help make computing
 and computing skills more accessible and to raise levels of basic
 computing knowledge. Several iterations have followed, generating
@@ -1197,7 +1197,7 @@ However, it is quite a powerful device capable of running a range of
 operating systems and software and comfortably undertaking modest
 computing tasks. It can be used as the basis for a low cost desktop PC
 with the addition of a monitor, keyboard and mouse. Over the years, a
-range of different additional Rapsberry Pi devices of different sizes
+range of different additional Raspberry Pi devices of different sizes
 and with different connectivity options have been launched.</p>
 <p>A single Raspberry Pi 5 board from our cluster is shown in the
 “<em>Anatomy of our mini HPC cluster</em>” image.</p>
@@ -1210,8 +1210,8 @@ compute nodes themselves.</p>
 in to if they want to run tasks on the cluster. Users set up and run
 their task (known as a job) via this node. They submit this job to a
 “job scheduler”. This job scheduler handles the process of running the
-user’s job on one or more of the thirty-two compute nodes. (more on job
-schedulers in a little while)</p>
+user’s job on one or more of the thirty-two compute nodes (more on job
+schedulers in a little while).</p>
 <p>Finally, the remaining three cluster nodes form a small storage
 “array”. Each of these nodes has a disk attached to it and the three
 nodes with their corresponding three disks work together to provide a
@@ -1219,7 +1219,7 @@ pool of disk storage place for cluster jobs and related user data.</p>
 <p>Note that Raspberry Pi nodes are, physically, very small and so
 putting a single Raspberry Pi node into a 1U high slot in a rack and
 consuming the full 19-inch width of this slot is a very inefficient use
-of space. In a real data centre environemnt, it’s likely that each 1U or
+of space. In a real data centre environment, it’s likely that each 1U or
 2U block of space in a rack will be taken up by a single server (which
 may potentially have multiple CPUs, GPUs and disks within it). In the
 case of our system, we use special 1U Raspberry Pi rack mount units that
@@ -1368,25 +1368,22 @@ commonly used job schedulers within the research community is “<a href="https:
 Resource Management).</p>
 <p>There will be more information on Slurm in the following episode.</p>
 <!-- add more information on filesystems and memory -->
-</section><section><h2 class="section-heading" id="different-types-of-hpc-workload">Different types of HPC workload<a class="anchor" aria-label="anchor" href="#different-types-of-hpc-workload"></a>
+</section><section><h2 class="section-heading" id="parallel-computing">Parallel computing<a class="anchor" aria-label="anchor" href="#parallel-computing"></a>
 </h2>
 <hr class="half-width">
-<!--material on HPC types: https://www.hpc-carpentry.org/hpc-python/06-parallel/index.html, https://train.rse.ox.ac.uk/material/HPCu/high_performance_computing/hpc_parallel_intro/01_introduction .....  looks like the HPC Carpentry link doesn't work, maybe this is now the correct one? https://hpc-carpentry.github.io/hpc-intro/17-parallel.html --><p>We’ve talked about the different hardware components of an HPC
+<!--material on HPC types: https://hpc-carpentry.github.io/hpc-intro/17-parallel.html, https://train.rse.ox.ac.uk/material/HPCu/high_performance_computing/hpc_parallel_intro/01_introduction--><p>We’ve talked about the different hardware components of an HPC
 cluster that determine the system’s computing power, system memory, disk
 storage and network bandwidth. These can be configured and used in a
 variety of different ways to suit the type of problem at hand. For
 example, some problems may require a lot of storage space but limited
 CPU power, while others may require the opposite.</p>
-<div class="section level3">
-<h3 id="parallel-computing">Parallel computing<a class="anchor" aria-label="anchor" href="#parallel-computing"></a>
-</h3>
 <p>A key aspect of a High-Performance Computing cluster is that it is
-formed of lots of computers (or nodes). There is a limit to the amount
-of computing power available in a single CPU, and while large servers
-may have 2 or even 4 CPUs within them, this still means that there’s a
-limit to how much computing power a single node can can offer. That
-means that if we want to use more computing power than a single node can
-provide, we need need multiple nodes.</p>
+formed of multiple nodes. There is a limit to the amount of computing
+power available in a single CPU, and while large servers may have 2 or
+even 4 CPUs within them, this still means that there’s a limit to how
+much computing power a single node can can offer. If we want to use more
+computing power than a single node can provide, we need multiple
+nodes.</p>
 <div id="the-shift-to-multi-core-cpus" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
@@ -1442,19 +1439,19 @@ high-performance server can undertake a lot of computation in its own
 right. However, computational work to investigate research challenges
 can use extremely large amounts of computing power. Consider running
 large-scale simulations, modelling digital twins, searching or analysing
-very large quantities of data or, of course, AI training and inference -
-these are a few examples of the many areas where large quantities of
-computing power can be consumed and clusters are often used. In these
-cases, the requirement for computing goes beyond what a single node can
-offer and the computation needs to be spread across multiple nodes. This
-is not automatic and requires highly-skilled software engineers
-(generally specialist Research Software Engineers) to understand the
-problem being undertaken and write code that can take advantage of the
-computational capabilities offered by multiple computing nodes.</p>
+very large quantities of data or, of course, AI training and inference.
+These are a few examples of the many areas where large quantities of
+computing power can be consumed and for which clusters are often used.
+In these cases, the requirement for computing goes beyond what a single
+node can offer and the computation needs to be spread across multiple
+nodes. This is not automatic and requires highly-skilled software
+engineers (generally specialist Research Software Engineers) to
+understand the problem being undertaken and write code that can take
+advantage of the computational capabilities offered by multiple
+computing nodes.</p>
 <p>There are two key types of parallel computation that we highlight
 below. The design of a cluster and the hardware it uses can affect how
 capable it is of handling these types of problems.</p>
-</div>
 <div class="section level3">
 <h3 id="embarrassingly-parallel-computational-problems">Embarrassingly parallel computational problems<a class="anchor" aria-label="anchor" href="#embarrassingly-parallel-computational-problems"></a>
 </h3>
@@ -1463,7 +1460,7 @@ multiple times, but with different parameters, or running the same
 process across each item in a large set of data.</p>
 <p>The key point here is that the same piece of work is being done
 multiple times but with a different piece of data each time. When
-undertaking the task on any piece of input data, this task completely
+undertaking the task on any piece of input data, this task is completely
 independent from that same task being carried out on another piece of
 data.</p>
 <p>Consider a (very large) stack of 10,000 pieces of paper. Each has a
@@ -1472,22 +1469,22 @@ through the stack of paper, undertaking each calculation and writing the
 result on a very large whiteboard! This is going to take some time.
 However, if we find another 9 people, who can all undertake the
 calculations at exactly the same speed as the first person, all 10
-people can sit in a line, taking 1 sheet at a time off the stack of
+people can sit in a line, taking one sheet at a time off the stack of
 paper, undertaking the calculation and then writing the result on the
 whiteboard. We can assume that the calculations will be completed 10
 times quicker. If we could find a total of 1,000 people willing to sit
 in a large room and each work through the stack of paper carrying out
 calculations and writing the result on the whiteboard, each person would
-only have to undertake 10 calculations and we could, in theory complete
+only have to undertake 10 calculations and we could, in theory, complete
 the calculations 1,000 times quicker than a single person doing
 this.</p>
 <p>This is an example of an “embarrassingly parallel” problem and it
-actually works as quite a nice analogy for a High Performance Computing
-system. In this example, each person is the equivalent of a computer
-node (or in fact, one core within a CPU in one computer node, but this a
-nuance we won’t go into here). Our stack of papers represents an input
-data file and our large whiteboard represents some for of shared disk
-storage or shared database that all compute nodes have access to.</p>
+actually works as quite a nice analogy for an HPC system. In this
+example, each person is the equivalent of a computer node (or in fact,
+one core within a CPU in one computer node, but this a nuance we won’t
+go into here). Our stack of papers represents an input data file and our
+large whiteboard represents some for of shared disk storage or shared
+database that all compute nodes have access to.</p>
 <p>In fact, if we were going to undertake this task on a multi-node HPC
 system, we’d take our input data (our stack of 10,000 sheets of paper)
 and we’d look at how many compute nodes we wanted to use to run the task
@@ -1535,14 +1532,6 @@ data as part of the search for intelligent life beyond Earth! The
 computers of registered SETI project supporters would have packets of
 data sent to their computers for processing and the results would then
 be sent back to SETI’s servers.</p>
-<!--
-### Shared memory parallelism
-
-A different kind of scientific question might rely on the analysis of very large datasets.
-Here, CPUs are able to work on tasks independently, but they all need access to the same dataset.
-
-For this kind of tasks, all CPUs need to be part of the same node and have access to the same RAM.
--->
 </div>
 <div class="section level3">
 <h3 id="tightly-coupled-parallelism">Tightly-coupled parallelism<a class="anchor" aria-label="anchor" href="#tightly-coupled-parallelism"></a>
@@ -1589,11 +1578,6 @@ different “protocols” that significantly reduce the time it takes for a
 transfer of data between nodes to be initiated and processed, further
 reducing the time required for these important exchanges of data between
 nodes.</p>
-<!--
-
-CPUs (flexible, resource-intensive) versus accelerators (do something repetitive very efficiently). e.g. for ML you need linear algebra where you need to do a lot of the same kind of calculation. These are simpler in some way because they are able to do fewer things but they are very efficient at doing the thing it was created to do.
-    flexibility vs speed
--->
 <div id="parallelisation-scenarios" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -1617,7 +1601,7 @@ constituent tasks are:</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ul>
 <li>Completely independent, as numbers can be added in any order and the
@@ -1634,79 +1618,77 @@ between the blocks or cells.</li>
 </div>
 </div>
 </div>
-</div>
-</section><section><h2 class="section-heading" id="visible-hpc">Visible HPC<a class="anchor" aria-label="anchor" href="#visible-hpc"></a>
-</h2>
-<hr class="half-width">
-<p>A lot of the things we have been discussing can feel a bit
-abstract.</p>
-<p>What does a node look like? Where is a process happening? How do
-these computers communicate with each other? What actually happens when
-a node undertakes a computation?</p>
-<p>In the past, many universities hosted their own data centres
-containing large-scale computing equipment on-site. It was not uncommon
-for people to sometimes be able to visit these facilities as part of an
-open day or campus visit. This opportunity gives people a real feel for
-the scale of large computing infrastructure - the heat it generates, the
-noise produced by fans, cooling systems, etc.</p>
-<p>Below you can see a picture from a Data Centre hosting Imperial’s
-High-Performance Computing resources.</p>
 <!--
+## Visible HPC
 
-Photographer
-Dave Guttridge
+A lot of the things we have been discussing can feel a bit abstract.
+
+What does a node look like?
+Where is a process happening?
+How do these computers communicate with each other?
+What actually happens when a node undertakes a computation?
+
+In the past, many universities hosted their own data centres containing
+large-scale computing equipment on-site. It was not uncommon for people to
+sometimes be able to visit these facilities as part of an open day or campus
+visit. This opportunity gives people a real feel for the scale of large
+computing infrastructure - the heat it generates, the noise produced by fans,
+cooling systems, etc.
+
+Below you can see a picture from a Data Centre hosting Imperial's High-Performance Computing resources.
+
+![Imperial's HPC facilities. Photography credit: Dave Guttridge](files/230620_DG_ICL_Slough_Data-057.jpg){alt='Image of two people standing next to large servers.'}
+
+For better or worse, it is now increasingly rare for researchers and people in
+research-supporting roles to have the opportunity to visit such facilities and
+get first-hand experience of what this equipment looks like.
+
+That's where mini HPC clusters like ours come in!
+While the resources are much smaller and more simplistic in the way they are
+deployed, they provide an opportunity for a wider audience to get first
+experience of what this kind of infrastructure looks like, how it operates and
+how to interact with it.
+
+Here is a picture of our own mini HPC cluster.
+
+![Mini cluster!](files/mini-cluster.jpg){alt='Image of a little cluster.'}
+
+Clearly, this is a very different beast to the resources shown in the data
+centre picture above!
+
+Our cluster is much smaller and, at least somewhat, portable.
+However, the design of our cluster is realistic and can help build a visual connection to the real thing.
+
+Let's look at how:
+
+- the rack is 19 inches in width, which is the industry standard
+- at only 12U, our cluster is rather short but stack four of them and you get a typical full size rack (42-48U)!
+
+If we take a closer look at Imperial's HPC facilities, we again see nodes connected by cables!
+
+![Detail of Imperial's HPC facilities.](files/230620_DG_ICL_Slough_Data-211.jpg){alt='Image of a close up of the cluster nodes.'}
+
+This is all about how our cluster _looks_, but let's now talk about what is inside it.
+
+As highlighted above, the workhorse of our cluster is made up of 36 Raspberry
+Pi 5 computers. Thirty-two of them are used as compute nodes, one as the
+interactive login node and three as a distributed storage system.
+
+Raspberry Pi computers are a convenient choice for this mini cluster because
+they are easily available, relatively inexpensive and have a suite of
+compatible hardware and software, due to their popularity. They are also
+efficient and consume very limited power compared to real HPC nodes.
+
+Since our cluster nodes are interconnected with standard Ethernet networking,
+our system is more representative of High-Throughput Computing HPC
+infrastructure. In reality, deploying specialist low-latency, high performance
+networking infrastructure with small, low-powered Raspberry Pi nodes is not
+practical since suitable hardware does not exist.
+
+Nonetheless, our network switch is an enterprise-grade device and very similar
+to what you might see used for standard Ethernet networking in a real data centre.
 
 -->
-<figure><img src="files/230620_DG_ICL_Slough_Data-057.jpg" alt="Image of two people standing next to large servers." class="figure mx-auto d-block"><div class="figcaption">Imperial’s HPC facilities.</div>
-</figure><!--
-
-Importance of visible HPC - the importance of the thing being there
-this is representative of the real world
---><p>For better or worse, it is now increasingly rare for researchers and
-people in research-supporting roles to have the opportunity to visit
-such facilities and get first-hand experience of what this equipment
-looks like.</p>
-<p>That’s where mini HPC clusters like ours come in! While the resources
-are much smaller and more simplistic in the way they are deployed, they
-provide an opportunity for a wider audience to get first experience of
-what this kind of infrastructure looks like, how it operates and how to
-interact with it.</p>
-<p>Here is a picture of our own mini HPC cluster.</p>
-<figure><img src="files/mini-cluster.jpg" alt="Image of a little cluster." class="figure mx-auto d-block"><div class="figcaption">Mini cluster!</div>
-</figure><p>Clearly, this is a very different beast to the resources shown in the
-data centre picture above!</p>
-<p>Our cluster is much smaller and, at least somewhat, portable.
-However, the design of our cluster is realistic and can help build a
-visual connection to the real thing.</p>
-<p>Let’s look at how:</p>
-<ul>
-<li>the rack is 19 inches in width, which is the industry standard</li>
-<li>at only 12U, our cluster is rather short but stack four of them and
-you get a typical full size rack (42-48U)!</li>
-</ul>
-<p>If we take a closer look at Imperial’s HPC facilities, we again see
-nodes connected by cables!</p>
-<figure><img src="files/230620_DG_ICL_Slough_Data-211.jpg" alt="Image of a close up of the cluster nodes." class="figure mx-auto d-block"><div class="figcaption">Detail of Imperial’s HPC facilities.</div>
-</figure><p>This is all about how our cluster <em>looks</em>, but let’s now talk
-about what is inside it.</p>
-<p>As highlighted above, the workhorse of our cluster is made up of 36
-Raspberry Pi 5 computers. Thirty-two of them are used as compute nodes,
-one as the interactive login node and three as a distributed storage
-system.</p>
-<p>Raspberry Pi computers are a convenient choice for this mini cluster
-because they are easily available, relatively inexpensive and have a
-suite of compatible hardware and software, due to their popularity. They
-are also efficient and consume very limited power compared to real HPC
-nodes.</p>
-<p>Since our cluster nodes are interconnected with standard Ethernet
-networking, our system is more representative of High-Throughput
-Computing HPC infrastructure. In reality, deploying specialist
-low-latency, high performance networking infrastructure with small,
-low-powered Raspberry Pi nodes is not practical since suitable hardware
-does not exist.</p>
-<p>Nonetheless, our network switch is an enterprise-grade device and
-very similar to what you might see used for standard Ethernet networking
-in a real data centre.</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -1728,9 +1710,10 @@ the calculations being undertaken are and how much data there is.</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </section></section><section id="aio-3-hpc-workflow"><p>Content from <a href="3-hpc-workflow.html">What does an HPC workflow look like?</a></p>
 <hr>
-<p>Last updated on 2026-12-17 |
+<p>Last updated on 2026-12-18 |
 
         <a href="hhttps://github.com/eirini-zormpa/hpc-intro/edit/main/episodes/3-hpc-workflow.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -2663,8 +2646,8 @@ any links that you are not going to use.
   "url": "https://eirini-zormpa.github.io/hpc-intro/aio.html",
   "identifier": "https://eirini-zormpa.github.io/hpc-intro/aio.html",
   "dateCreated": "2025-11-14",
-  "dateModified": "2026-12-17",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-18",
+  "datePublished": "2026-12-18"
 }
 
   </script><script>
