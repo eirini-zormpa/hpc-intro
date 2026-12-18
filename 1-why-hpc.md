@@ -1,7 +1,7 @@
 ---
 title: "Why use HPC?"
-teaching: 30
-exercises: 10
+teaching: 20
+exercises: 20
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 

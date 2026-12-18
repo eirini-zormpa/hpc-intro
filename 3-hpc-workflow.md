@@ -1,7 +1,7 @@
 ---
 title: "What does an HPC workflow look like?"
-teaching: 30
-exercises: 10
+teaching: 10
+exercises: 40
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 

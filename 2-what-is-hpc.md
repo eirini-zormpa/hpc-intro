@@ -1,7 +1,7 @@
 ---
 title: 'What is HPC?'
-teaching: 40
-exercises: 1
+teaching: 30
+exercises: 5
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 
@@ -114,41 +114,31 @@ The image below shows an example of such racks in a data centre environment.
 
 #### Compute / interactive / storage nodes
 
-The mini HPC cluster consists of a total of 36 nodes. Each of these nodes is
-a "Raspberry Pi 5" computer - a small, low-cost, low-power "single board" computer.
-The Raspbery Pi was first launched in 2012 as very low-cost, simple, small, computer that aimed to help make computing and computing skills more accessible and to raise levels of basic computing knowledge.
+The mini HPC cluster consists of a total of 36 nodes.
+Each of these nodes is a "Raspberry Pi 5" computer - a small, low-cost, low-power "single board" computer.
+The Raspberry Pi was first launched in 2012 as very low-cost, simple, small, computer that aimed to help make computing and computing skills more accessible and to raise levels of basic computing knowledge.
 Several iterations have followed, generating widespread interest for a large range of computing use cases. The latest Raspberry Pi at the time of writing, the Raspberry Pi 5, is still relatively low-cost and follows the same design as the original Pi.
 However, it is quite a powerful device capable of running a range of operating systems and software and
 comfortably undertaking modest computing tasks.
-It can be used as the basis for a low cost desktop PC with the addition of a monitor, keyboard and mouse. Over the years, a range of different additional Rapsberry Pi devices of different sizes and with different connectivity options have been launched.
+It can be used as the basis for a low cost desktop PC with the addition of a monitor, keyboard and mouse. Over the years, a range of different additional Raspberry Pi devices of different sizes and with different connectivity options have been launched.
 
 A single Raspberry Pi 5 board from our cluster is shown in the "_Anatomy of our mini HPC cluster_" image.
 
-Of our 36 nodes, 32 are dedicated compute nodes, that
-means that they are focused on undertaking processing for tasks submitted to
-the cluster by users. Users don't generally interact with (or have access to)
-these compute nodes themselves.
+Of our 36 nodes, 32 are dedicated compute nodes, that means that they are focused on undertaking processing for tasks submitted to the cluster by users.
+Users don't generally interact with (or have access to) these compute nodes themselves.
 
-One node is our interactive or login node (also sometimes called the "head
-node"). This is the computer that end users of the cluster can log in to if
-they want to run tasks on the cluster. Users set up and run their task (known
-as a job) via this node. They submit this job to a "job scheduler". This job
-scheduler handles the process of running the user's job on one or more of the
-thirty-two compute nodes. (more on job schedulers in a little while)
+One node is our interactive or login node (also sometimes called the "head node").
+This is the computer that end users of the cluster can log in to if they want to run tasks on the cluster. Users set up and run their task (known as a job) via this node.
+They submit this job to a "job scheduler".
+This job scheduler handles the process of running the user's job on one or more of the thirty-two compute nodes (more on job schedulers in a little while).
 
-Finally, the remaining three cluster nodes form a small storage "array". Each
-of these nodes has a disk attached to it and the three nodes with their
-corresponding three disks work together to provide a pool of disk storage place
-for cluster jobs and related user data.
+Finally, the remaining three cluster nodes form a small storage "array".
+Each of these nodes has a disk attached to it and the three nodes with their corresponding three disks work together to provide a pool of disk storage place for cluster jobs and related user data.
 
-Note that Raspberry Pi nodes are, physically, very small and so putting a
-single Raspberry Pi node into a 1U high slot in a rack and consuming the full
-19-inch width of this slot is a very inefficient use of space. In a real data
-centre environemnt, it's likely that each 1U or 2U block of space in a rack
-will be taken up by a single server (which may potentially have multiple CPUs,
-GPUs and disks within it). In the case of our system, we use special 1U
-Raspberry Pi rack mount units that each take 4 Raspberry Pi nodes. As a result,
-each 1U "slot" in our rack case houses 4 Raspberry Pi nodes.
+Note that Raspberry Pi nodes are, physically, very small and so putting a single Raspberry Pi node into a 1U high slot in a rack and consuming the full 19-inch width of this slot is a very inefficient use of space.
+In a real data centre environment, it's likely that each 1U or 2U block of space in a rack will be taken up by a single server (which may potentially have multiple CPUs, GPUs and disks within it).
+In the case of our system, we use special 1U Raspberry Pi rack mount units that each take 4 Raspberry Pi nodes.
+As a result, each 1U "slot" in our rack case houses 4 Raspberry Pi nodes.
 
 #### Storage
 
@@ -299,9 +289,9 @@ There will be more information on Slurm in the following episode.
 
 <!-- add more information on filesystems and memory -->
 
-## Different types of HPC workload
+## Parallel computing
 
-<!--material on HPC types: https://www.hpc-carpentry.org/hpc-python/06-parallel/index.html, https://train.rse.ox.ac.uk/material/HPCu/high_performance_computing/hpc_parallel_intro/01_introduction .....  looks like the HPC Carpentry link doesn't work, maybe this is now the correct one? https://hpc-carpentry.github.io/hpc-intro/17-parallel.html -->
+<!--material on HPC types: https://hpc-carpentry.github.io/hpc-intro/17-parallel.html, https://train.rse.ox.ac.uk/material/HPCu/high_performance_computing/hpc_parallel_intro/01_introduction-->
 
 We've talked about the different hardware components of an HPC cluster that
 determine the system's computing power, system memory, disk storage and network
@@ -310,14 +300,9 @@ These can be configured and used in a variety of different ways to suit the
 type of problem at hand. For example, some problems may require a lot of storage
 space but limited CPU power, while others may require the opposite.
 
-### Parallel computing
-
-A key aspect of a High-Performance Computing cluster is that it is formed of
-lots of computers (or nodes). There is a limit to the amount of computing power
-available in a single CPU, and while large servers may have 2 or even 4 CPUs
-within them, this still means that there's a limit to how much computing power
-a single node can can offer. That means that if we want to use more computing
-power than a single node can provide, we need need multiple nodes.
+A key aspect of a High-Performance Computing cluster is that it is formed of multiple nodes.
+There is a limit to the amount of computing power available in a single CPU, and while large servers may have 2 or even 4 CPUs within them, this still means that there's a limit to how much computing power a single node can can offer.
+If we want to use more computing power than a single node can provide, we need multiple nodes.
 
 ::::::::::::::::::::::::::::::::::::: callout
 
@@ -364,166 +349,73 @@ designed and written to take advantage of this.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-We can see from the above callout box that a single CPU in a modern
-high-performance server can undertake a lot of computation in its own right. However,
-computational work to investigate research challenges can use extremely large
-amounts of computing power. Consider running large-scale simulations, modelling
-digital twins, searching or analysing very large quantities of data or, of
-course, AI training and inference - these
-are a few examples of the many areas where large quantities of computing power
-can be consumed and clusters are often used. In these cases, the requirement
-for computing goes beyond what a single node can offer and the computation
-needs to be spread across multiple nodes. This is not automatic and requires
-highly-skilled software engineers (generally specialist Research Software
-Engineers) to understand the problem being undertaken and write code that can
-take advantage of the computational capabilities offered by multiple computing
-nodes.
+We can see from the above callout box that a single CPU in a modern high-performance server can undertake a lot of computation in its own right.
+However, computational work to investigate research challenges can use extremely large amounts of computing power.
+Consider running large-scale simulations, modelling digital twins, searching or analysing very large quantities of data or, of course, AI training and inference.
+These are a few examples of the many areas where large quantities of computing power can be consumed and for which clusters are often used.
+In these cases, the requirement for computing goes beyond what a single node can offer and the computation needs to be spread across multiple nodes.
+This is not automatic and requires highly-skilled software engineers (generally specialist Research Software Engineers) to understand the problem being undertaken and write code that can take advantage of the computational capabilities offered by multiple computing nodes.
 
-There are two key types of parallel computation that we highlight below. The
-design of a cluster and the hardware it uses can affect how capable it is of
-handling these types of problems.
+There are two key types of parallel computation that we highlight below.
+The design of a cluster and the hardware it uses can affect how capable it is of handling these types of problems.
 
 ### Embarrassingly parallel computational problems
 
-Some scientific problems require either running the same task multiple times,
-but with different parameters, or running the same process across each item
-in a large set of data.
+Some scientific problems require either running the same task multiple times, but with different parameters, or running the same process across each item in a large set of data.
 
-The key point here is that the same piece of work is being done multiple times
-but with a different piece of data each time. When undertaking the task on any
-piece of input data, this task completely independent from that same task being
-carried out on another piece of data.
+The key point here is that the same piece of work is being done multiple times but with a different piece of data each time.
+When undertaking the task on any piece of input data, this task is completely independent from that same task being carried out on another piece of data.
 
-Consider a (very large) stack of 10,000 pieces of paper. Each has a
-mathematical calculation written on it. A single person is asked to work through the
-stack of paper, undertaking each calculation and writing the result on a very
-large whiteboard! This is going to take some time. However, if we find another
-9 people, who can all undertake the calculations at exactly the same speed as
-the first person, all 10 people can sit in a line, taking 1 sheet at a time off
-the stack of paper, undertaking the calculation and then writing the result on
-the whiteboard. We can assume that the calculations will be completed 10 times
-quicker. If we could find a total of 1,000 people willing to sit in a large
-room and each work through the stack of paper carrying out calculations and
-writing the result on the whiteboard, each person would only have to undertake
-10 calculations and we could, in theory complete the calculations 1,000 times
-quicker than a single person doing this.
+Consider a (very large) stack of 10,000 pieces of paper.
+Each has a mathematical calculation written on it.
+A single person is asked to work through the stack of paper, undertaking each calculation and writing the result on a very large whiteboard!
+This is going to take some time.
+However, if we find another 9 people, who can all undertake the calculations at exactly the same speed as the first person, all 10 people can sit in a line, taking one sheet at a time off the stack of paper, undertaking the calculation and then writing the result on the whiteboard.
+We can assume that the calculations will be completed 10 times quicker.
+If we could find a total of 1,000 people willing to sit in a large room and each work through the stack of paper carrying out calculations and writing the result on the whiteboard, each person would only have to undertake 10 calculations and we could, in theory, complete the calculations 1,000 times quicker than a single person doing this.
 
-This is an example of an "embarrassingly parallel" problem and it actually
-works as quite a nice analogy for a High Performance Computing system. In this
-example, each person is the equivalent of a computer node (or in fact, one core
-within a CPU in one computer node, but this a nuance we won't go into here).
-Our stack of papers represents an input data file and our large whiteboard
-represents some for of shared disk storage or shared database that all compute
-nodes have access to.
+This is an example of an "embarrassingly parallel" problem and it actually works as quite a nice analogy for an HPC system.
+In this example, each person is the equivalent of a computer node (or in fact, one core within a CPU in one computer node, but this a nuance we won't go into here).
+Our stack of papers represents an input data file and our large whiteboard represents some for of shared disk storage or shared database that all compute nodes have access to.
 
-In fact, if we were going to undertake this task on a multi-node HPC system,
-we'd take our input data (our stack of 10,000 sheets of paper) and we'd look at
-how many compute nodes we wanted to use to run the task (how many people are
-available to undertake the calculations). Rather than getting the people to get
-up to take another sheet off the main stack of paper somewhere in the middle of
-the room, we'd probably actually split our large stack into a set of
-evenly-sized sub-stacks based on the number of people available to do the
-calculations and we'd give each person one of these stacks right in front of
-them, saving them having to get up and walk across the room to the main stack
-after each calculation! Similarly, when running an HPC task, we would probably
-"partition" our input data into evenly sized blocks and pass one to each
-compute node that is going to undertake the computation.
+In fact, if we were going to undertake this task on a multi-node HPC system, we'd take our input data (our stack of 10,000 sheets of paper) and we'd look at how many compute nodes we wanted to use to run the task (how many people are available to undertake the calculations).
+Rather than getting the people to get up to take another sheet off the main stack of paper somewhere in the middle of the room, we'd probably actually split our large stack into a set of evenly-sized sub-stacks based on the number of people available to do the calculations and we'd give each person one of these stacks right in front of them, saving them having to get up and walk across the room to the main stack
+after each calculation!
+Similarly, when running an HPC task, we would probably "partition" our input data into evenly sized blocks and pass one to each compute node that is going to undertake the computation.
 
-The people calculating the results might write the results to their set of
-calculations on a piece of paper in front of them and then all these pieces of
-paper are collected by someone going round the room when everyone has finished,
-combining these results together into a single list on the whiteboard.
-Likewise, for our HPC job, results may be stored locally on the computer
-undertaking the computation and then sent back to a master node along with all
-the other results at the end, or they may be sent directly to some form of
-shared storage or database, akin to walking across the room to write the result
-on a large shared whiteboard!
+The people calculating the results might write the results to their set of calculations on a piece of paper in front of them and then all these pieces of paper are collected by someone going round the room when everyone has finished, combining these results together into a single list on the whiteboard.
+Likewise, for our HPC job, results may be stored locally on the computer undertaking the computation and then sent back to a master node along with all the other results at the end, or they may be sent directly to some form of shared storage or database, akin to walking across the room to write the result on a large shared whiteboard!
 
-This, while a very simplified example the avoids some of the complexities of
-real-world parallel computation, provides an example of an "embarrassingly
-parallel" task.
+This, while a very simplified example the avoids some of the complexities of real-world parallel computation, provides an example of an "embarrassingly parallel" task.
 
-This example also provides an example of a concept that is often called
-*High-Throughput Computing* (HTC), which not only runs multiple independent
-jobs in parallel, but does so, in general, on multiple standard computer
-systems that don't necessarily need to have any specialised hardware in them
-(although they may have much larger CPUs and more memory and storage than your
-everyday laptop or desktop to enable them to do more computation).
+This example also provides an example of a concept that is often called *High-Throughput Computing* (HTC), which not only runs multiple independent jobs in parallel, but does so, in general, on multiple standard computer systems that don't necessarily need to have any specialised hardware in them (although they may have much larger CPUs and more memory and storage than your everyday laptop or desktop to enable them to do more computation).
 
-For large embarrassingly parallel tasks, the priority is having a large number
-of CPUs (or GPUs), with the way that computers are connected to each other
-being less important - this will normally be via a standard wired Ethernet
-connection, very similar to the wired network ports you may have on your home
-Internet router.
+For large embarrassingly parallel tasks, the priority is having a large number of CPUs (or GPUs), with the way that computers are connected to each other being less important - this will normally be via a standard wired Ethernet connection, very similar to the wired network ports you may have on your home Internet router.
 
-Indeed, large-scale high-throughput or embarrassingly parallel computations can
-be carried in a wide range of computing environments, not just clusters. A
-great example of this was the [SETI@home](https://setiathome.berkeley.edu) (Search for Extraterrestrial Intelligence)
-project, a scientific project that enabled people to use their own computers to
-process radio telescope data as part of the search for intelligent life beyond
-Earth! The computers of registered SETI project supporters would have packets
-of data sent to their computers for processing and the results would then be
-sent back to SETI's servers.
-
-<!--
-### Shared memory parallelism
-
-A different kind of scientific question might rely on the analysis of very large datasets.
-Here, CPUs are able to work on tasks independently, but they all need access to the same dataset.
-
-For this kind of tasks, all CPUs need to be part of the same node and have access to the same RAM.
--->
+Indeed, large-scale high-throughput or embarrassingly parallel computations can be carried in a wide range of computing environments, not just clusters.
+A great example of this was the [SETI@home](https://setiathome.berkeley.edu) (Search for Extraterrestrial Intelligence) project, a scientific project that enabled people to use their own computers to process radio telescope data as part of the search for intelligent life beyond Earth!
+The computers of registered SETI project supporters would have packets of data sent to their computers for processing and the results would then be sent back to SETI's servers.
 
 ### Tightly-coupled parallelism
 
-Sometimes, computational tasks can be parallelised by splitting them up into
-different blocks that are sent to different computers, but there are
-still dependencies between the blocks of the computation. In such cases the task
-can't simply be split up into completely independent tasks that are sent off to
-different computers where they are run completely independently of each other. The
-different parts of the computation need to exchange information - they are
-tightly-coupled to each other.
+Sometimes, computational tasks can be parallelised by splitting them up into different blocks that are sent to different computers, but there are still dependencies between the blocks of the computation.
+In such cases the task can't simply be split up into completely independent tasks that are sent off to different computers where they are run completely independently of each other.
+The different parts of the computation need to exchange information - they are tightly-coupled to each other.
 
-Great examples of problems that involve this sort of parallelism are things
-like Computational Fluid Dynamics or Finite Element Analysis problems. Think
-about undertaking a simulation of fluid flowing down a channel with an
-obstruction in the middle. We might want to apply the Navier-Stokes equations
-to model this flow. This would normally involve splitting the space that we're
-modelling into a set of blocks (a mesh of cells). As part of solving the
-equations across this space, each cell needs to exchange data with its
-adjoining cells. In a parallel computing environment, in the same way we split
-up our computation across multiple nodes in the embarrassingly parallel
-example, we'd probably want to do the same for our mesh in this case. However,
-our cells will end up spread across different physical computer nodes and there
-will therefore be cases where one or more of a given cell's neighbours are
-being processed by a different physical computer. In this case, data can be
-exchanged between computers via a network connection, which all computers in
+Great examples of problems that involve this sort of parallelism are things like Computational Fluid Dynamics or Finite Element Analysis problems.
+Think about undertaking a simulation of fluid flowing down a channel with an obstruction in the middle.
+We might want to apply the Navier-Stokes equations to model this flow.
+This would normally involve splitting the space that we're modelling into a set of blocks (a mesh of cells).
+As part of solving the equations across this space, each cell needs to exchange data with its adjoining cells.
+In a parallel computing environment, in the same way we split up our computation across multiple nodes in the embarrassingly parallel example, we'd probably want to do the same for our mesh in this case.
+However, our cells will end up spread across different physical computer nodes and there will therefore be cases where one or more of a given cell's neighbours are being processed by a different physical computer. In this case, data can be exchanged between computers via a network connection, which all computers in
 the cluster will have anyway.
 
-However, within a single computer, the connection between a CPU and the
-computer's memory is exceptionally fast and can transfer large quantities of
-data in a fraction of a second (this is a bit of a simplification since there
-are multiple layers of memory in a modern computer including the system memory
-and different "cache" layers that are much smaller but also much faster to
-access, nonetheless, the basic principle stands for this explanation). Standard
-network connections between compute nodes are, comparatively, slow for
-transferring data.
+However, within a single computer, the connection between a CPU and the computer's memory is exceptionally fast and can transfer large quantities of data in a fraction of a second (this is a bit of a simplification since there are multiple layers of memory in a modern computer including the system memory and different "cache" layers that are much smaller but also much faster to access, nonetheless, the basic principle stands for this explanation).
+Standard network connections between compute nodes are, comparatively, slow for transferring data.
 
-To address this, clusters that are designed specifically to be efficient for
-solving tightly-coupled parallel problems will generally have specialist
-"low-latency" networking hardware linking the nodes to each other. Not only
-does this allow for data to be transferred between nodes at a higher bandwidth
-than standard networking, it also uses different "protocols" that significantly
-reduce the time it takes for a transfer of data between nodes to be initiated
-and processed, further reducing the time required for these important exchanges
-of data between nodes.
-
-<!--
-
-CPUs (flexible, resource-intensive) versus accelerators (do something repetitive very efficiently). e.g. for ML you need linear algebra where you need to do a lot of the same kind of calculation. These are simpler in some way because they are able to do fewer things but they are very efficient at doing the thing it was created to do.
-    flexibility vs speed
--->
-
+To address this, clusters that are designed specifically to be efficient for solving tightly-coupled parallel problems will generally have specialist "low-latency" networking hardware linking the nodes to each other.
+Not only does this allow for data to be transferred between nodes at a higher bandwidth than standard networking, it also uses different "protocols" that significantly reduce the time it takes for a transfer of data between nodes to be initiated and processed, further reducing the time required for these important exchanges of data between nodes.
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -549,6 +441,7 @@ For each of the following cases, consider how independent the constituent tasks 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+<!--
 ## Visible HPC
 
 A lot of the things we have been discussing can feel a bit abstract.
@@ -567,20 +460,7 @@ cooling systems, etc.
 
 Below you can see a picture from a Data Centre hosting Imperial's High-Performance Computing resources.
 
-<!--
-
-Photographer
-Dave Guttridge
-
--->
-
-![Imperial's HPC facilities.](files/230620_DG_ICL_Slough_Data-057.jpg){alt='Image of two people standing next to large servers.'}
-
-<!--
-
-Importance of visible HPC - the importance of the thing being there
-this is representative of the real world
--->
+![Imperial's HPC facilities. Photography credit: Dave Guttridge](files/230620_DG_ICL_Slough_Data-057.jpg){alt='Image of two people standing next to large servers.'}
 
 For better or worse, it is now increasingly rare for researchers and people in
 research-supporting roles to have the opportunity to visit such facilities and
@@ -630,6 +510,8 @@ practical since suitable hardware does not exist.
 
 Nonetheless, our network switch is an enterprise-grade device and very similar
 to what you might see used for standard Ethernet networking in a real data centre.
+
+-->
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
